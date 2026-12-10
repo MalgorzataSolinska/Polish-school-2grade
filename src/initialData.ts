@@ -374,6 +374,39 @@ export const INITIAL_DAILY_TASKS: DailyTask[] = [
       },
     ],
   },
+  {
+    id: 'dt-2908-8',
+    date: 'Sobota, 29 Sierpnia 2026',
+    eventDateStr: 'Sobota, 29 Sierpnia 2026',
+    eventIsoDate: '2026-08-29',
+    topic: 'Alfabet i Wspomnienia z Wakacji: Pisanie i wypowiedzi ustne',
+    title: '✍️ Układanie Zdań: Szkoła i Wakacje',
+    description: 'Ułóż poprawne polskie zdania z wymieszanych słów!',
+    type: 'sentence_builder',
+    starsReward: 15,
+    sentences: [
+      {
+        id: 'sb-29-1',
+        sentence: 'W sobotę idziemy do naszej polskiej szkoły.',
+        hint: 'Co robimy w sobotę?',
+      },
+      {
+        id: 'sb-29-2',
+        sentence: 'Latem świeci ciepłe słońce nad polskim morzem.',
+        hint: 'Wspomnienia z wakacji',
+      },
+      {
+        id: 'sb-29-3',
+        sentence: 'W moim piórniku są kolorowe kredki i ołówek.',
+        hint: 'Co mamy w piórniku?',
+      },
+      {
+        id: 'sb-29-4',
+        sentence: 'Uczniowie chętnie piszą nowe literki w zeszycie.',
+        hint: 'Praca na lekcji',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_CLASS_SUMMARIES: ClassSummary[] = [

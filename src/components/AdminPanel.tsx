@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Announcement, DailyTask, ClassSummary, Worksheet, FeedbackMessage, ClassEvent, GameType, SpellingItem, MatchingItem, StoryQuestion, GeographyQuizQuestion } from '../types';
+import { Announcement, DailyTask, ClassSummary, Worksheet, FeedbackMessage, ClassEvent, GameType, SpellingItem, MatchingItem, SentenceItem, StoryQuestion, GeographyQuizQuestion } from '../types';
 import { playSuccessSound } from '../utils/audio';
 import { Lock, Megaphone, Calendar, FileText, Mail, Plus, ShieldCheck, X, Upload, KeyRound, Trash2, BookOpen, Gamepad2, Sparkles, CheckCircle2, Pencil, Edit, Layers, Check, RefreshCw, Image as ImageIcon, AlertTriangle, Link as LinkIcon } from 'lucide-react';
 import { getEmojiForWord, cleanWord, parseWordList } from '../utils/wordHelpers';
@@ -149,6 +149,55 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [quickPairText, setQuickPairText] = useState('');
   const [showQuickPairText, setShowQuickPairText] = useState(false);
   const [imageUploadStatus, setImageUploadStatus] = useState<string | null>(null);
+
+  // Dedicated state for Sentence Builder Game (taskType === 'sentence_builder')
+  const [sentencesList, setSentencesList] = useState<SentenceItem[]>([
+    { id: 'sb-1', sentence: 'W sobotę idziemy do naszej polskiej szkoły.', hint: '' },
+    { id: 'sb-2', sentence: 'Orzeł Biały to piękne godło Polski.', hint: '' },
+    { id: 'sb-3', sentence: 'Dzieci chętnie uczą się czytać i pisać.', hint: '' },
+  ]);
+  const [quickSentencesText, setQuickSentencesText] = useState('');
+  const [showQuickSentencesText, setShowQuickSentencesText] = useState(false);
+
+  const handleAddSentenceItem = () => {
+    setSentencesList((prev) => [
+      ...prev,
+      { id: `sb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, sentence: '', hint: '' },
+    ]);
+  };
+
+  const handleUpdateSentenceItem = (idx: number, field: keyof SentenceItem, val: string) => {
+    setSentencesList((prev) => {
+      const next = [...prev];
+      next[idx] = { ...next[idx], [field]: val };
+      return next;
+    });
+  };
+
+  const handleRemoveSentenceItem = (idx: number) => {
+    setSentencesList((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleApplyQuickSentencesText = () => {
+    if (!quickSentencesText.trim()) return;
+    const lines = quickSentencesText
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+    const parsed: SentenceItem[] = lines.map((line, idx) => {
+      const parts = line.split('|').map((p) => p.trim());
+      return {
+        id: `sb-${idx}-${Date.now()}`,
+        sentence: parts[0],
+        hint: parts[1] || '',
+      };
+    });
+    if (parsed.length > 0) {
+      setSentencesList(parsed);
+      setShowQuickSentencesText(false);
+      setQuickSentencesText('');
+    }
+  };
 
   const handleAddMatchingPair = () => {
     setMatchingPairs((prev) => [
@@ -392,6 +441,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       );
     }
 
+    if (task.sentences && task.sentences.length > 0) {
+      setSentencesList(
+        task.sentences.map((s, idx) => ({
+          id: s.id || `sb-${idx}-${Date.now()}`,
+          sentence: s.sentence,
+          hint: s.hint || '',
+        }))
+      );
+    }
+
     // Scroll form into view
     setTimeout(() => {
       document.getElementById('admin-game-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -442,6 +501,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         category: 'Geografia',
       },
     ]);
+    setSentencesList([
+      { id: 'sb-1', sentence: 'W sobotę idziemy do naszej polskiej szkoły.', hint: '' },
+      { id: 'sb-2', sentence: 'Orzeł Biały to piękne godło Polski.', hint: '' },
+      { id: 'sb-3', sentence: 'Dzieci chętnie uczą się czytać i pisać.', hint: '' },
+    ]);
+    setQuickSentencesText('');
+    setShowQuickSentencesText(false);
   };
 
   // Sync initial tab, Saturday filter, and task to edit when modal opens or props change
@@ -667,6 +733,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         words: rawWords.map((w) => ({ pl: w, en: w })),
         gridSize: 8,
       };
+    } else if (taskType === 'sentence_builder') {
+      const validSentences: SentenceItem[] = sentencesList
+        .filter((s) => s.sentence && s.sentence.trim().length > 0)
+        .map((s, idx) => ({
+          id: s.id || `sb-${idx}-${Date.now()}`,
+          sentence: s.sentence.trim(),
+          hint: s.hint?.trim() || '',
+        }));
+      newTask.sentences =
+        validSentences.length > 0
+          ? validSentences
+          : [
+              {
+                id: `sb-1-${Date.now()}`,
+                sentence: 'W sobotę idziemy do naszej polskiej szkoły.',
+                hint: '',
+              },
+            ];
     }
 
     if (editingTaskId && onEditDailyTask) {
@@ -1333,11 +1417,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               const newType = e.target.value as GameType;
                               setTaskType(newType);
                               if (newType === 'matching') {
-                                if (!taskTitle || taskTitle.startsWith('🔤') || taskTitle.startsWith('🎯') || taskTitle.startsWith('📖')) {
+                                if (!taskTitle || taskTitle.startsWith('🔤') || taskTitle.startsWith('🎯') || taskTitle.startsWith('📖') || taskTitle.startsWith('✍️')) {
                                   setTaskTitle('🧩 Przeciągnij i Dopasuj: Symbole i Wiedza');
                                 }
                                 if (!taskDescription) {
                                   setTaskDescription('Przeciągnij opis i dopasuj go do właściwego tytułu lub zdjęcia!');
+                                }
+                              } else if (newType === 'sentence_builder') {
+                                if (!taskTitle || taskTitle.startsWith('🔤') || taskTitle.startsWith('🎯') || taskTitle.startsWith('📖') || taskTitle.startsWith('🧩')) {
+                                  setTaskTitle('✍️ Układanie Zdań: Nowa Lekcja');
+                                }
+                                if (!taskDescription) {
+                                  setTaskDescription('Ułóż poprawne polskie zdania z wymieszanych słów!');
                                 }
                               }
                             }}
@@ -1350,6 +1441,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <option value="pronoun">Ten, Ta czy To? (Zaimki Wskazujące)</option>
                             <option value="cases">📖 Odmiana przez Przypadki (Uzupełnij brakujące litery)</option>
                             <option value="matching">🧩 Przeciągnij i Dopasuj (Opis do Tytułu lub Zdjęcia)</option>
+                            <option value="sentence_builder">✍️ Układanie Zdań ze Słów (Rozsypanka wyrazowa)</option>
                           </select>
                         </div>
                       </div>
@@ -1652,6 +1744,128 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <span>+ Dodaj kolejną parę do dopasowania</span>
                           </button>
                         </div>
+                      ) : taskType === 'sentence_builder' ? (
+                        /* Sentence Builder Editor (when taskType === 'sentence_builder') */
+                        <div className="p-4 bg-sky-50/80 rounded-2xl border-2 border-black space-y-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-black/20 pb-2">
+                            <div>
+                              <label className="block text-xs font-black uppercase text-black">
+                                ✍️ Zdania do ułożenia przez uczniów:
+                              </label>
+                              <p className="text-[10px] text-gray-800 font-bold">
+                                Wpisz każde zdanie (np. <i>W sobotę idziemy do polskiej szkoły.</i>). Gra automatycznie potnie je na osobne słowa i wymiesza!
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Quick Bulk Paste Toggle */}
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setShowQuickSentencesText(!showQuickSentencesText)}
+                              className="text-[11px] font-black text-blue-700 underline uppercase cursor-pointer hover:text-blue-900"
+                            >
+                              {showQuickSentencesText
+                                ? '✕ Zamknij szybkie wklejanie wielu zdań'
+                                : '📋 Wklej kilka zdań naraz (każde zdanie w nowej linii)'}
+                            </button>
+
+                            {showQuickSentencesText && (
+                              <div className="mt-2 p-3 bg-white rounded-xl border-2 border-black space-y-2">
+                                <p className="text-[10px] text-gray-700 font-bold">
+                                  Wpisz każde zdanie w nowej linii. Możesz też dodać opcjonalną podpowiedź po znaku <code>|</code> (np. <code>Ala ma kota. | Zwierzątko w domu</code>).
+                                </p>
+                                <textarea
+                                  value={quickSentencesText}
+                                  onChange={(e) => setQuickSentencesText(e.target.value)}
+                                  rows={4}
+                                  placeholder={`W sobotę idziemy do naszej polskiej szkoły.\nOrzeł Biały to piękne godło Polski.\nDzieci chętnie czytają polskie książki.`}
+                                  className="w-full p-2 text-xs font-mono border border-black rounded-lg bg-yellow-50"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={handleApplyQuickSentencesText}
+                                  className="bg-emerald-500 hover:bg-emerald-600 text-white font-black px-3 py-1.5 rounded-lg text-xs uppercase border border-black shadow-[2px_2px_0px_black] cursor-pointer"
+                                >
+                                  Zastosuj Wklejone Zdania ✨
+                                </button>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Individual Sentence Inputs */}
+                          <div className="space-y-3 max-h-[480px] overflow-y-auto pr-1">
+                            {sentencesList.map((sItem, sIdx) => {
+                              const wordCount = sItem.sentence.trim()
+                                ? sItem.sentence.trim().split(/\s+/).filter(Boolean).length
+                                : 0;
+                              return (
+                                <div
+                                  key={sItem.id || `sent-${sIdx}`}
+                                  className="p-3.5 bg-white rounded-2xl border-2 border-black shadow-[2px_2px_0px_black] space-y-2"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-[11px] font-black uppercase text-black bg-[#FFD700] px-2.5 py-0.5 rounded-lg border-2 border-black">
+                                        Zdanie #{sIdx + 1}
+                                      </span>
+                                      <span className="text-[10px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-md border border-blue-300">
+                                        {wordCount} {wordCount === 1 ? 'słowo' : wordCount >= 2 && wordCount <= 4 ? 'słowa' : 'słów'}
+                                      </span>
+                                    </div>
+
+                                    {sentencesList.length > 1 && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRemoveSentenceItem(sIdx)}
+                                        className="text-rose-600 hover:text-rose-800 text-[11px] font-black uppercase cursor-pointer flex items-center gap-1 hover:bg-rose-50 px-2 py-1 rounded-lg"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                        <span>Usuń</span>
+                                      </button>
+                                    )}
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[10px] font-black uppercase text-gray-700 mb-1">
+                                      Treść zdania do ułożenia:
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={sItem.sentence}
+                                      onChange={(e) => handleUpdateSentenceItem(sIdx, 'sentence', e.target.value)}
+                                      placeholder="np. W sobotę idziemy do naszej polskiej szkoły."
+                                      required
+                                      className="w-full px-3 py-2 rounded-xl border-2 border-black text-xs sm:text-sm font-black bg-yellow-50 focus:bg-white focus:outline-none"
+                                    />
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[10px] font-black uppercase text-gray-600 mb-1">
+                                      Opcjonalny tytuł / pytanie pomocnicze nad zdaniem:
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={sItem.hint || ''}
+                                      onChange={(e) => handleUpdateSentenceItem(sIdx, 'hint', e.target.value)}
+                                      placeholder="np. Co robimy w sobotę? (możesz zostawić puste)"
+                                      className="w-full px-3 py-1.5 rounded-xl border border-black/50 text-xs font-bold bg-gray-50 focus:bg-white focus:outline-none"
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={handleAddSentenceItem}
+                            className="bg-yellow-300 hover:bg-yellow-400 text-black border-2 border-black font-black px-4 py-2 rounded-xl text-xs uppercase cursor-pointer shadow-[2px_2px_0px_black] active:scale-95 transition flex items-center gap-1.5"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>+ Dodaj kolejne zdanie</span>
+                          </button>
+                        </div>
                       ) : (
                         /* Standard Word List for other game types */
                         <div>
@@ -1662,7 +1876,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             type="text"
                             value={taskWordsInput}
                             onChange={(e) => setTaskWordsInput(e.target.value)}
-                            required={taskType !== 'matching'}
+                            required={taskType !== 'matching' && taskType !== 'sentence_builder'}
                             placeholder="WAKACJE, SŁOŃCE, MORZE, GÓRY, ALFABET, SZKOŁA"
                             className="w-full px-3 py-2 rounded-xl border-2 border-black text-xs font-mono font-bold bg-yellow-50"
                           />
@@ -1866,7 +2080,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                              task.type === 'wordsearch' ? '🔍 Wykreślanka' :
                                              task.type === 'pronoun' ? 'Ten, Ta, To' :
                                              task.type === 'cases' ? '📖 Przypadki' :
-                                             task.type === 'matching' ? '🧩 Przeciągnij i Dopasuj' : task.type}
+                                             task.type === 'matching' ? '🧩 Przeciągnij i Dopasuj' :
+                                             task.type === 'sentence_builder' ? '✍️ Układanie Zdań' : task.type}
                                           </span>
                                           {isCurrentEditing && (
                                             <span className="bg-amber-400 text-black text-[9px] px-1.5 py-0.2 rounded font-black uppercase">
@@ -1888,6 +2103,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                                 </span>
                                               ))}
                                             </div>
+                                          </div>
+                                        ) : task.type === 'sentence_builder' && task.sentences && task.sentences.length > 0 ? (
+                                          <div className="text-[10px] text-gray-800 bg-white/80 p-2 rounded-lg border border-black/30 font-bold space-y-1">
+                                            <div className="font-black text-black">
+                                              Zdania do ułożenia ({task.sentences.length}):
+                                            </div>
+                                            <ul className="space-y-0.5 list-disc list-inside text-[10px] text-gray-700">
+                                              {task.sentences.slice(0, 3).map((s) => (
+                                                <li key={s.id} className="truncate">{s.sentence}</li>
+                                              ))}
+                                              {task.sentences.length > 3 && (
+                                                <li className="list-none text-[9px] italic text-gray-500">
+                                                  + jeszcze {task.sentences.length - 3}...
+                                                </li>
+                                              )}
+                                            </ul>
                                           </div>
                                         ) : wordsList ? (
                                           <p className="text-[10px] text-gray-700 font-mono font-bold bg-white/70 p-1.5 rounded border border-black/30">

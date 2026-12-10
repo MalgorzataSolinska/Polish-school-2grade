@@ -26,7 +26,7 @@ export interface Announcement {
   icon?: string;
 }
 
-export type GameType = 'spelling' | 'secret_word' | 'syllables' | 'wordsearch' | 'pronoun' | 'cases' | 'matching';
+export type GameType = 'spelling' | 'secret_word' | 'syllables' | 'wordsearch' | 'pronoun' | 'cases' | 'matching' | 'sentence_builder';
 
 export interface WordSearchData {
   words: { pl: string; en: string }[];
@@ -76,6 +76,12 @@ export interface SpellingItem {
   pronoun?: 'ten' | 'ta' | 'to'; // Opcjonalne nadpisanie zaimka
 }
 
+export interface SentenceItem {
+  id: string;
+  sentence: string; // np. "W sobotę idziemy do polskiej szkoły."
+  hint?: string; // Opcjonalna podpowiedź
+}
+
 export interface DailyTask {
   id: string;
   date: string; // e.g. "Sobota, 22 Sierpnia 2026" or "2026-08-22"
@@ -93,6 +99,7 @@ export interface DailyTask {
   story?: StoryTaskData;
   geography?: GeographyQuizQuestion[];
   spelling?: SpellingItem[];
+  sentences?: SentenceItem[];
 }
 
 export interface HomeworkItem {

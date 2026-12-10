@@ -7,6 +7,7 @@ import { WordSearchGame } from './games/WordSearchGame';
 import { PronounGame } from './games/PronounGame';
 import { DeclensionGame } from './games/DeclensionGame';
 import { MatchingGame } from './games/MatchingGame';
+import { SentenceBuilderGame } from './games/SentenceBuilderGame';
 import {
   Gamepad2,
   Sparkles,
@@ -564,6 +565,7 @@ export const GamesTab: React.FC<GamesTabProps> = ({
                           {task.type === 'pronoun' && 'Ten, Ta, To'}
                           {task.type === 'cases' && '📖 Przypadki'}
                           {task.type === 'matching' && '🧩 Przeciągnij i Dopasuj'}
+                          {task.type === 'sentence_builder' && '✍️ Układanie Zdań'}
                         </span>
                         {isTaskSelected && <Sparkles className="w-3.5 h-3.5 text-[#FF4F81]" />}
                       </div>
@@ -643,6 +645,15 @@ export const GamesTab: React.FC<GamesTabProps> = ({
                     key={`${activeTask.id}-${activeTask.matching?.length || 0}-${activeTask.title}`}
                     items={activeTask.matching || []}
                     fallbackSpelling={activeTask.spelling}
+                    onComplete={() => {}}
+                    onNextGame={handleNextGameInWeek}
+                  />
+                )}
+
+                {activeTask.type === 'sentence_builder' && (
+                  <SentenceBuilderGame
+                    key={`${activeTask.id}-${activeTask.sentences?.length || 0}-${activeTask.title}`}
+                    items={activeTask.sentences || []}
                     onComplete={() => {}}
                     onNextGame={handleNextGameInWeek}
                   />

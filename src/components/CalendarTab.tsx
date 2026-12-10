@@ -15,20 +15,6 @@ const POLISH_MONTHS = [
   'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
 ];
 
-const SCHOOL_YEAR_MONTHS = [
-  { year: 2026, month: 7, short: 'Sierp', full: 'Sierpień 2026' },
-  { year: 2026, month: 8, short: 'Wrz', full: 'Wrzesień 2026' },
-  { year: 2026, month: 9, short: 'Paź', full: 'Październik 2026' },
-  { year: 2026, month: 10, short: 'Lis', full: 'Listopad 2026' },
-  { year: 2026, month: 11, short: 'Gru', full: 'Grudzień 2026' },
-  { year: 2027, month: 0, short: 'Sty', full: 'Styczeń 2027' },
-  { year: 2027, month: 1, short: 'Lut', full: 'Luty 2027' },
-  { year: 2027, month: 2, short: 'Mar', full: 'Marzec 2027' },
-  { year: 2027, month: 3, short: 'Kwi', full: 'Kwiecień 2027' },
-  { year: 2027, month: 4, short: 'Maj', full: 'Maj 2027' },
-  { year: 2027, month: 5, short: 'Cze', full: 'Czerwiec 2027' },
-];
-
 export const CalendarTab: React.FC<CalendarTabProps> = ({
   classEvents,
   summaries = [],
@@ -145,45 +131,6 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Left 2 Cols: Monthly Grid */}
         <div className="lg:col-span-2 bg-white p-4 sm:p-8 rounded-3xl border-4 border-black shadow-[8px_8px_0px_black]">
-          {/* Quick Month Selector Bar (Rok Szkolny 2026/2027: Sierpień 2026 – Czerwiec 2027) */}
-          <div className="mb-4 pb-3 border-b-2 border-black/10">
-            <div className="flex items-center justify-between gap-1 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-700">
-                Wybór miesiąca w roku szkolnym 2026/2027:
-              </span>
-              <span className="text-[9px] font-black text-blue-900 bg-blue-100 px-2 py-0.5 rounded border border-blue-300 uppercase">
-                Sierpień 2026 – Czerwiec 2027
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-              {SCHOOL_YEAR_MONTHS.map((mItem) => {
-                const isCurrent = viewYear === mItem.year && viewMonth === mItem.month;
-                const hasEvents = sortedEvents.some((e) =>
-                  e.isoDate?.startsWith(`${mItem.year}-${(mItem.month + 1).toString().padStart(2, '0')}`)
-                );
-                return (
-                  <button
-                    key={`${mItem.year}-${mItem.month}`}
-                    onClick={() => {
-                      setViewYear(mItem.year);
-                      setViewMonth(mItem.month);
-                    }}
-                    className={`px-2.5 py-1 rounded-xl text-[11px] font-black border-2 border-black transition cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
-                      isCurrent
-                        ? 'bg-[#FFD700] text-black shadow-[3px_3px_0px_black] scale-102 ring-2 ring-black'
-                        : 'bg-yellow-50 text-gray-800 hover:bg-yellow-100 hover:border-black shadow-[1px_1px_0px_black]'
-                    }`}
-                  >
-                    <span>{mItem.short} '{mItem.year.toString().slice(2)}</span>
-                    {hasEvents && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF4F81] shrink-0" title="Zjazdy zaplanowane" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Month Header Navigation */}
           <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b-3 border-black">
             <button
