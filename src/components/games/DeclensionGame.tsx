@@ -45,6 +45,14 @@ export const DeclensionGame: React.FC<DeclensionGameProps> = ({ items, onComplet
     return generateDeclensionLetterChallenges(safeItems);
   });
 
+  useEffect(() => {
+    setChallenges(generateDeclensionLetterChallenges(safeItems));
+    setCurrentIndex(0);
+    setScore(0);
+    setIsFinished(false);
+    setCompletedChallenges([]);
+  }, [safeItems]);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentChallenge: DeclensionLetterChallenge | undefined = challenges[currentIndex];
 

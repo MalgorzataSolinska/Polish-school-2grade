@@ -718,22 +718,605 @@ const KNOWN_DECLENSIONS: Record<string, RawDeclensionEntry> = {
     b: 'sobotę',
     distractors: ['sobotą', 'sobocie'],
   },
+
+  // Zima, Boże Narodzenie, Mikołajki i słówka domowe
+  'KOMIN': {
+    gender: 'masc_inanim',
+    m: 'komin',
+    d: 'komina',
+    b: 'komin',
+    distractors: ['kominem', 'kominie'],
+  },
+  'KOMINEK': {
+    gender: 'masc_inanim',
+    m: 'kominek',
+    d: 'kominka',
+    b: 'kominek',
+    distractors: ['kominkiem', 'kominku'],
+  },
+  'KOMINIARZ': {
+    gender: 'masc_anim',
+    m: 'kominiarz',
+    d: 'kominiarza',
+    b: 'kominiarza',
+    distractors: ['kominiarzem', 'kominiarzowi'],
+  },
+  'MIKOŁAJ': {
+    gender: 'masc_anim',
+    m: 'Mikołaj',
+    d: 'Mikołaja',
+    b: 'Mikołaja',
+    distractors: ['Mikołajem', 'Mikołajowi'],
+  },
+  'MIKOLAJ': {
+    gender: 'masc_anim',
+    m: 'Mikołaj',
+    d: 'Mikołaja',
+    b: 'Mikołaja',
+    distractors: ['Mikołajem', 'Mikołajowi'],
+  },
+  'ŚWIĘTYMIKOŁAJ': {
+    gender: 'masc_anim',
+    m: 'Święty Mikołaj',
+    d: 'Świętego Mikołaja',
+    b: 'Świętego Mikołaja',
+    distractors: ['Świętym Mikołajem', 'Świętemu Mikołajowi'],
+  },
+  'SWIETYMIKOLAJ': {
+    gender: 'masc_anim',
+    m: 'Święty Mikołaj',
+    d: 'Świętego Mikołaja',
+    b: 'Świętego Mikołaja',
+    distractors: ['Świętym Mikołajem', 'Świętemu Mikołajowi'],
+  },
+  'PREZENT': {
+    gender: 'masc_inanim',
+    m: 'prezent',
+    d: 'prezentu',
+    b: 'prezent',
+    distractors: ['prezentem', 'prezencie'],
+  },
+  'CHOINKA': {
+    gender: 'fem',
+    m: 'choinka',
+    d: 'choinki',
+    b: 'choinkę',
+    distractors: ['choinką', 'choince'],
+  },
+  'RENIFER': {
+    gender: 'masc_anim',
+    m: 'renifer',
+    d: 'renifera',
+    b: 'renifera',
+    distractors: ['reniferem', 'reniferowi'],
+  },
+  'ELF': {
+    gender: 'masc_anim',
+    m: 'elf',
+    d: 'elfa',
+    b: 'elfa',
+    distractors: ['elfem', 'elfowi'],
+  },
+  'BAŁWAN': {
+    gender: 'masc_anim',
+    m: 'bałwan',
+    d: 'bałwana',
+    b: 'bałwana',
+    distractors: ['bałwanem', 'bałwanku'],
+  },
+  'BALWAN': {
+    gender: 'masc_anim',
+    m: 'bałwan',
+    d: 'bałwana',
+    b: 'bałwana',
+    distractors: ['bałwanem', 'bałwanku'],
+  },
+  'BAŁWANEK': {
+    gender: 'masc_anim',
+    m: 'bałwanek',
+    d: 'bałwanka',
+    b: 'bałwanka',
+    distractors: ['bałwankiem', 'bałwankowi'],
+  },
+  'BALWANEK': {
+    gender: 'masc_anim',
+    m: 'bałwanek',
+    d: 'bałwanka',
+    b: 'bałwanka',
+    distractors: ['bałwankiem', 'bałwankowi'],
+  },
+  'ANIOŁ': {
+    gender: 'masc_anim',
+    m: 'anioł',
+    d: 'anioła',
+    b: 'anioła',
+    distractors: ['aniołem', 'aniołowi'],
+  },
+  'ANIOL': {
+    gender: 'masc_anim',
+    m: 'anioł',
+    d: 'anioła',
+    b: 'anioła',
+    distractors: ['aniołem', 'aniołowi'],
+  },
+  'ANIOŁEK': {
+    gender: 'masc_anim',
+    m: 'aniołek',
+    d: 'aniołka',
+    b: 'aniołka',
+    distractors: ['aniołkiem', 'aniołkowi'],
+  },
+  'ANIOLEK': {
+    gender: 'masc_anim',
+    m: 'aniołek',
+    d: 'aniołka',
+    b: 'aniołka',
+    distractors: ['aniołkiem', 'aniołkowi'],
+  },
+  'KRASNAL': {
+    gender: 'masc_anim',
+    m: 'krasnal',
+    d: 'krasnala',
+    b: 'krasnala',
+    distractors: ['krasnalem', 'krasnalowi'],
+  },
+  'SKRZAT': {
+    gender: 'masc_anim',
+    m: 'skrzat',
+    d: 'skrzata',
+    b: 'skrzata',
+    distractors: ['skrzatem', 'skrzatowi'],
+  },
+  'ŚNIEG': {
+    gender: 'masc_inanim',
+    m: 'śnieg',
+    d: 'śniegu',
+    b: 'śnieg',
+    distractors: ['śniegiem', 'śniegowi'],
+  },
+  'SNIEG': {
+    gender: 'masc_inanim',
+    m: 'śnieg',
+    d: 'śniegu',
+    b: 'śnieg',
+    distractors: ['śniegiem', 'śniegowi'],
+  },
+  'ŚNIEŻKA': {
+    gender: 'fem',
+    m: 'śnieżka',
+    d: 'śnieżki',
+    b: 'śnieżkę',
+    distractors: ['śnieżką', 'śnieżce'],
+  },
+  'SNIEZKA': {
+    gender: 'fem',
+    m: 'śnieżka',
+    d: 'śnieżki',
+    b: 'śnieżkę',
+    distractors: ['śnieżką', 'śnieżce'],
+  },
+  'ZIMA': {
+    gender: 'fem',
+    m: 'zima',
+    d: 'zimy',
+    b: 'zimę',
+    distractors: ['zimą', 'zimie'],
+  },
+  'MRÓZ': {
+    gender: 'masc_inanim',
+    m: 'mróz',
+    d: 'mrozu',
+    b: 'mróz',
+    distractors: ['mrozem', 'mrozie'],
+  },
+  'MROZ': {
+    gender: 'masc_inanim',
+    m: 'mróz',
+    d: 'mrozu',
+    b: 'mróz',
+    distractors: ['mrozem', 'mrozie'],
+  },
+  'LÓD': {
+    gender: 'masc_inanim',
+    m: 'lód',
+    d: 'lodu',
+    b: 'lód',
+    distractors: ['lodem', 'lodzie'],
+  },
+  'LOD': {
+    gender: 'masc_inanim',
+    m: 'lód',
+    d: 'lodu',
+    b: 'lód',
+    distractors: ['lodem', 'lodzie'],
+  },
+  'SOPEL': {
+    gender: 'masc_inanim',
+    m: 'sopel',
+    d: 'sopla',
+    b: 'sopel',
+    distractors: ['soplem', 'soplu'],
+  },
+  'DZWONEK': {
+    gender: 'masc_inanim',
+    m: 'dzwonek',
+    d: 'dzwonka',
+    b: 'dzwonek',
+    distractors: ['dzwonkiem', 'dzwonku'],
+  },
+  'PIERNIK': {
+    gender: 'masc_inanim',
+    m: 'piernik',
+    d: 'piernika',
+    b: 'piernik',
+    distractors: ['piernikiem', 'pierniku'],
+  },
+  'PIERNICZEK': {
+    gender: 'masc_inanim',
+    m: 'pierniczek',
+    d: 'pierniczka',
+    b: 'pierniczek',
+    distractors: ['pierniczkiem', 'pierniczku'],
+  },
+  'GWIAZDA': {
+    gender: 'fem',
+    m: 'gwiazda',
+    d: 'gwiazdy',
+    b: 'gwiazdę',
+    distractors: ['gwiazdą', 'gwieździe'],
+  },
+  'GWIAZDKA': {
+    gender: 'fem',
+    m: 'gwiazdka',
+    d: 'gwiazdki',
+    b: 'gwiazdkę',
+    distractors: ['gwiazdką', 'gwiazdce'],
+  },
+  'SKARPETA': {
+    gender: 'fem',
+    m: 'skarpeta',
+    d: 'skarpety',
+    b: 'skarpetę',
+    distractors: ['skarpetą', 'skarpiecie'],
+  },
+  'WOREK': {
+    gender: 'masc_inanim',
+    m: 'worek',
+    d: 'worka',
+    b: 'worek',
+    distractors: ['workiem', 'worku'],
+  },
+  'LIST': {
+    gender: 'masc_inanim',
+    m: 'list',
+    d: 'listu',
+    b: 'list',
+    distractors: ['listem', 'liście'],
+  },
+  'KOLĘDA': {
+    gender: 'fem',
+    m: 'kolęda',
+    d: 'kolędy',
+    b: 'kolędę',
+    distractors: ['kolędą', 'kolędzie'],
+  },
+  'KOLEDA': {
+    gender: 'fem',
+    m: 'kolęda',
+    d: 'kolędy',
+    b: 'kolędę',
+    distractors: ['kolędą', 'kolędzie'],
+  },
+  'WIGILIA': {
+    gender: 'fem',
+    m: 'Wigilia',
+    d: 'Wigilii',
+    b: 'Wigilię',
+    distractors: ['Wigilią', 'Wigilie'],
+  },
+  'OPŁATEK': {
+    gender: 'masc_inanim',
+    m: 'opłatek',
+    d: 'opłatka',
+    b: 'opłatek',
+    distractors: ['opłatkiem', 'opłatku'],
+  },
+  'OPLATEK': {
+    gender: 'masc_inanim',
+    m: 'opłatek',
+    d: 'opłatka',
+    b: 'opłatek',
+    distractors: ['opłatkiem', 'opłatku'],
+  },
+  'BARSZCZ': {
+    gender: 'masc_inanim',
+    m: 'barszcz',
+    d: 'barszczu',
+    b: 'barszcz',
+    distractors: ['barszczem', 'barszczowi'],
+  },
+  'KARP': {
+    gender: 'masc_anim',
+    m: 'karp',
+    d: 'karpia',
+    b: 'karpia',
+    distractors: ['karpiem', 'karpiowi'],
+  },
+  'STÓŁ': {
+    gender: 'masc_inanim',
+    m: 'stół',
+    d: 'stołu',
+    b: 'stół',
+    distractors: ['stołem', 'stole'],
+  },
+  'STOL': {
+    gender: 'masc_inanim',
+    m: 'stół',
+    d: 'stołu',
+    b: 'stół',
+    distractors: ['stołem', 'stole'],
+  },
+  'ŚWIECZKA': {
+    gender: 'fem',
+    m: 'świeczka',
+    d: 'świeczki',
+    b: 'świeczkę',
+    distractors: ['świeczką', 'świeczce'],
+  },
+  'SWIECZKA': {
+    gender: 'fem',
+    m: 'świeczka',
+    d: 'świeczki',
+    b: 'świeczkę',
+    distractors: ['świeczką', 'świeczce'],
+  },
+  'BOMBKA': {
+    gender: 'fem',
+    m: 'bombka',
+    d: 'bombki',
+    b: 'bombkę',
+    distractors: ['bombką', 'bombce'],
+  },
+  'ŁAŃCUCH': {
+    gender: 'masc_inanim',
+    m: 'łańcuch',
+    d: 'łańcucha',
+    b: 'łańcuch',
+    distractors: ['łańcuchem', 'łańcuchu'],
+  },
+  'LANCUCH': {
+    gender: 'masc_inanim',
+    m: 'łańcuch',
+    d: 'łańcucha',
+    b: 'łańcuch',
+    distractors: ['łańcuchem', 'łańcuchu'],
+  },
+  'RĘKAWICZKA': {
+    gender: 'fem',
+    m: 'rękawiczka',
+    d: 'rękawiczki',
+    b: 'rękawiczkę',
+    distractors: ['rękawiczką', 'rękawiczce'],
+  },
+  'REKAWICZKA': {
+    gender: 'fem',
+    m: 'rękawiczka',
+    d: 'rękawiczki',
+    b: 'rękawiczkę',
+    distractors: ['rękawiczką', 'rękawiczce'],
+  },
+  'SWETER': {
+    gender: 'masc_inanim',
+    m: 'sweter',
+    d: 'swetra',
+    b: 'sweter',
+    distractors: ['swetrem', 'swetrze'],
+  },
+  'SANKI': {
+    gender: 'neut',
+    m: 'sanki',
+    d: 'sanek',
+    b: 'sanki',
+    distractors: ['sankami', 'sankach'],
+  },
+  'SANIE': {
+    gender: 'neut',
+    m: 'sanie',
+    d: 'sań',
+    b: 'sanie',
+    distractors: ['saniami', 'saniach'],
+  },
+  'DACH': {
+    gender: 'masc_inanim',
+    m: 'dach',
+    d: 'dachu',
+    b: 'dach',
+    distractors: ['dachem', 'dachu'],
+  },
+  'LAS': {
+    gender: 'masc_inanim',
+    m: 'las',
+    d: 'lasu',
+    b: 'las',
+    distractors: ['lasem', 'lesie'],
+  },
+  'ŚWIERK': {
+    gender: 'masc_inanim',
+    m: 'świerk',
+    d: 'świerka',
+    b: 'świerk',
+    distractors: ['świerkiem', 'świerku'],
+  },
+  'SWIERK': {
+    gender: 'masc_inanim',
+    m: 'świerk',
+    d: 'świerka',
+    b: 'świerk',
+    distractors: ['świerkiem', 'świerku'],
+  },
+  'LIŚĆ': {
+    gender: 'masc_inanim',
+    m: 'liść',
+    d: 'liścia',
+    b: 'liść',
+    distractors: ['liściem', 'liściu'],
+  },
+  'LISC': {
+    gender: 'masc_inanim',
+    m: 'liść',
+    d: 'liścia',
+    b: 'liść',
+    distractors: ['liściem', 'liściu'],
+  },
+  'SŁOŃ': {
+    gender: 'masc_anim',
+    m: 'słoń',
+    d: 'słonia',
+    b: 'słonia',
+    distractors: ['słoniem', 'słoniowi'],
+  },
+  'SLON': {
+    gender: 'masc_anim',
+    m: 'słoń',
+    d: 'słonia',
+    b: 'słonia',
+    distractors: ['słoniem', 'słoniowi'],
+  },
+  'KOŃ': {
+    gender: 'masc_anim',
+    m: 'koń',
+    d: 'konia',
+    b: 'konia',
+    distractors: ['koniem', 'koniowi'],
+  },
+  'KON': {
+    gender: 'masc_anim',
+    m: 'koń',
+    d: 'konia',
+    b: 'konia',
+    distractors: ['koniem', 'koniowi'],
+  },
+  'JEŻ': {
+    gender: 'masc_anim',
+    m: 'jeż',
+    d: 'jeża',
+    b: 'jeża',
+    distractors: ['jeżem', 'jeżowi'],
+  },
+  'JEZ': {
+    gender: 'masc_anim',
+    m: 'jeż',
+    d: 'jeża',
+    b: 'jeża',
+    distractors: ['jeżem', 'jeżowi'],
+  },
+  'NIEDŹWIEDŹ': {
+    gender: 'masc_anim',
+    m: 'niedźwiedź',
+    d: 'niedźwiedzia',
+    b: 'niedźwiedzia',
+    distractors: ['niedźwiedziem', 'niedźwiedziowi'],
+  },
+  'NIEDZWIEDZ': {
+    gender: 'masc_anim',
+    m: 'niedźwiedź',
+    d: 'niedźwiedzia',
+    b: 'niedźwiedzia',
+    distractors: ['niedźwiedziem', 'niedźwiedziowi'],
+  },
+  'PINGWIN': {
+    gender: 'masc_anim',
+    m: 'pingwin',
+    d: 'pingwina',
+    b: 'pingwina',
+    distractors: ['pingwinem', 'pingwinowi'],
+  },
+  'DZIADEK': {
+    gender: 'masc_anim',
+    m: 'dziadek',
+    d: 'dziadka',
+    b: 'dziadka',
+    distractors: ['dziadkiem', 'dziadkowi'],
+  },
+  'PRZYJACIEL': {
+    gender: 'masc_anim',
+    m: 'przyjaciel',
+    d: 'przyjaciela',
+    b: 'przyjaciela',
+    distractors: ['przyjacielem', 'przyjacielowi'],
+  },
+  'KOLEGA': {
+    gender: 'masc_anim',
+    m: 'kolega',
+    d: 'kolegi',
+    b: 'kolegę',
+    distractors: ['kolegą', 'koledze'],
+  },
+  'TATA': {
+    gender: 'masc_anim',
+    m: 'tata',
+    d: 'taty',
+    b: 'tatę',
+    distractors: ['tatą', 'tacie'],
+  },
+  'MAMA': {
+    gender: 'fem',
+    m: 'mama',
+    d: 'mamy',
+    b: 'mamę',
+    distractors: ['mamą', 'mamie'],
+  },
+  'UCZEŃ': {
+    gender: 'masc_anim',
+    m: 'uczeń',
+    d: 'ucznia',
+    b: 'ucznia',
+    distractors: ['uczniem', 'uczniowi'],
+  },
+  'UCZEN': {
+    gender: 'masc_anim',
+    m: 'uczeń',
+    d: 'ucznia',
+    b: 'ucznia',
+    distractors: ['uczniem', 'uczniowi'],
+  },
+  'MŁYN': {
+    gender: 'masc_inanim',
+    m: 'młyn',
+    d: 'młyna',
+    b: 'młyn',
+    distractors: ['młynem', 'młynie'],
+  },
+  'MLYN': {
+    gender: 'masc_inanim',
+    m: 'młyn',
+    d: 'młyna',
+    b: 'młyn',
+    distractors: ['młynem', 'młynie'],
+  },
 };
 
-/**
- * Returns sentence prefixes based on Polish grammatical gender:
- * - Żeński: "Tu jest moja ...", "Nie ma mojej ...", "Widzę moją ..."
- * - Męski nieożywiony: "Tu jest mój ...", "Nie ma mojego ...", "Widzę mój ..."
- * - Męski ożywiony: "Tu jest mój ...", "Nie ma mojego ...", "Widzę mojego ..."
- * - Nijaki: "Tu jest moje ...", "Nie ma mojego ...", "Widzę moje ..."
- */
+const MASCULINE_A_PERSON_SET = new Set([
+  'tata', 'kolega', 'mężczyzna', 'mezczyzna', 'kierowca', 'artysta', 'poeta', 'turysta',
+  'dentysta', 'programista', 'kosmonauta', 'astronauta', 'sprzedawca', 'sędzia', 'sedzia',
+  'doradca', 'wykonawca', 'dowódca', 'dowodca', 'obrońca', 'obronca', 'zwycięzca', 'zwyciezca',
+]);
 
-export function isPersonOrProfession(cleanWord: string): boolean {
-  const clean = cleanWord.toLowerCase().trim();
-  return (
-    /^(naukowiec|pilkarz|piłkarz|astronom|lekarz|nauczyciel|malarz|pisarz|muzyk|strazak|strażak|policjant|kierowca|sportowiec|bramkarz|aktor|kucharz|piekarz|murarz|marynarz|rycerz|zolnierz|żołnierz|uczen|uczeń|kolega|brat|tata|syn|chlopiec|chłopiec|pan|krol|król|prezydent|student|dyrektor|profesor|doktor|trener|fryzjer|kelner|inżynier|inzynier|artysta|programista|autor|bohater|lider|kapitan|pilot|sedzia|sędzia|pływak|plywak|biegacz|tancerz|piosenkarz|dziennikarz|fotograf|ogrodnik|rolnik|górnik|gornik|mechanik|informatyk|matematyk|chemik|fizyk|biolog|geograf|historyk|adwokat|aptekarz|sprzedawca|weterynarz|dentysta|leśnik|lesnik|strażnik|straznik|prawnik|architekt|astronau|kosmonauta|człowiek|czlowiek|sąsiad|sasiad|gość|gosc)/i.test(clean) ||
-    /(arz|erz|mistrz|olog|zof|ant|ent|or|er|ik|yk|ist|ista|yst|ysta|ca|ec)$/i.test(clean)
-  );
+const MASCULINE_ANIMAL_REGEX =
+  /^(pies|piesek|kot|kotek|orzel|orzeł|ptak|ptaszek|smok|wilk|wilczek|kon|koń|konik|kucyk|lew|tygrys|slon|słoń|niedzwiedz|niedźwiedź|niedzwiedziątko|zubr|żubr|bocian|bociek|jez|jeż|lis|zajac|zając|waz|wąż|delfin|rekin|wieloryb|zuraw|żuraw|wrobel|wróbel|wrobelek|wróbelek|golab|gołąb|kogut|kogucik|kaczor|indyk|chomik|chomiczek|krolik|królik|kroliczek|króliczek|zolw|żółw|zolwik|żółwik|bobr|bóbr|kret|dzik|borsuk|hipopotam|nosorozec|nosorożec|strus|struś|renifer|pingwin|labedz|łabędź|karp|sledz|śledź|losos|łosoś|szczupak|motyl|zuk|żuk|pajak|pająk|slimak|ślimak|zrebak|źrebak|baran|koziol|kozioł|byk|osiol|osioł|wielblad|wielbłąd|kangur|mis|miś|misiek|robak|komar|bak|bąk|trzmiel|paw|sep|sęp|sokol|sokół|jastrzab|jastrząb|kruk|gawron|szpak|dzieciol|dzięcioł|skowronek|slowik|słowik|pelikan|flaming|jelen|jeleń|los|łoś)$/i;
+
+export function isPersonOrProfession(rawWordInput: string): boolean {
+  const clean = cleanWord(rawWordInput).toLowerCase().trim();
+  if (!clean) return false;
+  if (MASCULINE_A_PERSON_SET.has(clean)) return true;
+
+  const isKnownMascPerson =
+    /^(naukowiec|pilkarz|piłkarz|astronom|lekarz|nauczyciel|malarz|pisarz|muzyk|strazak|strażak|policjant|sportowiec|bramkarz|aktor|kucharz|piekarz|murarz|marynarz|rycerz|zolnierz|żołnierz|uczen|uczeń|brat|syn|chlopiec|chłopiec|pan|krol|król|krolewicz|królewicz|ksiaze|książę|prezydent|student|dyrektor|profesor|doktor|trener|fryzjer|kelner|inzynier|inżynier|autor|bohater|lider|kapitan|pilot|plywak|pływak|biegacz|tancerz|piosenkarz|dziennikarz|fotograf|ogrodnik|rolnik|gornik|górnik|mechanik|informatyk|matematyk|chemik|fizyk|biolog|geograf|historyk|adwokat|aptekarz|weterynarz|lesnik|leśnik|straznik|strażnik|prawnik|architekt|czlowiek|człowiek|sasiad|sąsiad|gosc|gość|dziadek|wujek|przyjaciel|mikolaj|mikołaj|swietymikołaj|świętymikołaj|elf|krasnal|krasnoludek|skrzat|aniol|anioł|aniolek|aniołek|diabel|diabeł|balwan|bałwan|balwanek|bałwanek|duch|potwor|potwór|troll|olbrzym|czarodziej|magik|pirat|kowboj|indianin|kominiarz|listonosz|krawiec|szewc|stolarz|slusarz|ślusarz|hutnik|rybak|mysliwy|myśliwy|harcerz|zuch|przewodnik|ratownik)$/i.test(clean);
+
+  if (isKnownMascPerson) return true;
+
+  // Strictly unambiguous masculine person suffixes (won't falsely match prezent, piernik, sweter, kalendarz, etc.)
+  return /(ista|ysta|olog|zof|mistrz|człowiek|czlowiek)$/i.test(clean);
 }
 
 function getSentencePrefixes(gender: PolishGrammarGender, rawWord?: string): {
@@ -746,36 +1329,36 @@ function getSentencePrefixes(gender: PolishGrammarGender, rawWord?: string): {
 
   if (isPerson) {
     return {
-      mianownikPrefix: 'Gdzie jest',
-      dopelniaczPrefix: 'Nie ma',
-      biernikPrefix: 'Widzę',
+      mianownikPrefix: 'Na tej ilustracji pojawia się',
+      dopelniaczPrefix: 'W tej scenie nie ma jeszcze',
+      biernikPrefix: 'Z uśmiechem witam',
     };
   }
 
   switch (gender) {
     case 'fem':
       return {
-        mianownikPrefix: 'Tu jest moja',
-        dopelniaczPrefix: 'Nie ma mojej',
-        biernikPrefix: 'Widzę moją',
+        mianownikPrefix: 'Na kolorowym obrazku widnieje',
+        dopelniaczPrefix: 'Na drugim rysunku nie ma',
+        biernikPrefix: 'W zeszycie starannie rysuję',
       };
     case 'masc_inanim':
       return {
-        mianownikPrefix: 'Tu jest mój',
-        dopelniaczPrefix: 'Nie ma mojego',
-        biernikPrefix: 'Widzę mój',
+        mianownikPrefix: 'Na ładnej ilustracji znajduje się',
+        dopelniaczPrefix: 'Na pustej kartce jeszcze nie ma',
+        biernikPrefix: 'Z ciekawością oglądam',
       };
     case 'masc_anim':
       return {
-        mianownikPrefix: 'Gdzie jest nasz',
-        dopelniaczPrefix: 'Nie ma naszego',
-        biernikPrefix: 'Widzę naszego',
+        mianownikPrefix: 'W tej wesołej opowieści pojawia się',
+        dopelniaczPrefix: 'Dzisiaj na rysunku nigdzie nie ma',
+        biernikPrefix: 'Na leśnej polanie lub obrazku widzę',
       };
     case 'neut':
       return {
-        mianownikPrefix: 'Tu jest moje',
-        dopelniaczPrefix: 'Nie ma mojego',
-        biernikPrefix: 'Widzę moje',
+        mianownikPrefix: 'Na środku obrazka widnieje',
+        dopelniaczPrefix: 'W tej części historyjki nie ma',
+        biernikPrefix: 'W książeczce z obrazkami oglądam',
       };
   }
 }
@@ -794,21 +1377,54 @@ function getGenderLabel(gender: PolishGrammarGender): string {
 }
 
 /**
+ * Helper to soften trailing Polish hard-spelled soft consonants when adding vowel endings (-a / -u)
+ */
+function softenMasculineStem(clean: string): string {
+  // Fleeting -ień / -eń ONLY for calendar months and dzień/tydzień
+  if (/^(dzień|dzien|tydzień|tydzien|styczeń|styczen|kwiecień|kwiecien|sierpień|sierpien|wrzesień|wrzesien|grudzień|grudzien)$/i.test(clean)) {
+    if (clean === 'dzień' || clean === 'dzien') return 'dni';
+    if (clean === 'tydzień' || clean === 'tydzien') return 'tygodni';
+    return clean.slice(0, -3) + 'ni';
+  }
+  // Regular nouns in -ń (kamień -> kamieni-, korzeń -> korzeni-, grzebień -> grzebieni-, koń -> koni-, słoń -> słoni-)
+  if (clean.endsWith('ń')) return clean.slice(0, -1) + 'ni';
+  if (clean.endsWith('ć')) return clean.slice(0, -1) + 'ci';
+  if (clean.endsWith('ś')) return clean.slice(0, -1) + 'si';
+  if (clean.endsWith('ź')) return clean.slice(0, -1) + 'zi';
+  if (clean.endsWith('dź')) return clean.slice(0, -2) + 'dzi';
+  return clean;
+}
+
+/**
  * Algorithmic generator for any custom Polish noun added by teacher
  */
 function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
   const clean = cleanWord(rawWord).toLowerCase();
   const lastChar = clean.slice(-1);
+  const isPerson = isPersonOrProfession(clean);
+
+  // Masculine personal nouns ending in -a (tata, kolega, kierowca, artysta, kosmonauta, dentysta, poeta)
+  if (lastChar === 'a' && (isPerson || MASCULINE_A_PERSON_SET.has(clean))) {
+    const stem = clean.slice(0, -1);
+    const stemLast = stem.slice(-1);
+    const dEnding = stemLast === 'k' || stemLast === 'g' || stemLast === 'l' ? 'i' : 'y';
+    return {
+      gender: 'masc_anim',
+      m: clean,
+      d: stem + dEnding,
+      b: stem + 'ę',
+      distractors: [stem + 'ą', stem + 'e'],
+    };
+  }
 
   // Feminine in -a (e.g. pralka, kurtka, flaga, kuchnia, sypialnia, babcia)
   if (lastChar === 'a') {
     // Feminine ending in -ia (e.g. kuchnia, sypialnia, babcia, ciocia, ziemia, lilia, armia)
     if (clean.endsWith('ia')) {
-      const stemWithoutIa = clean.slice(0, -2); // e.g. "kuchn", "babc", "sypialn"
-      // Borrowed/foreign nouns in -lia, -ria, -ia take -ii (armii, lilii, historii)
+      const stemWithoutIa = clean.slice(0, -2);
       const takesDoubleI =
         /(ria|lia|fii|gii)$/i.test(clean) ||
-        /(armia|lilia|historia|geografia|filharmonia|dania|francja|grecja)/i.test(clean);
+        /(armia|lilia|historia|geografia|filharmonia|dania|francja|grecja|wigilia)/i.test(clean);
       const dEnding = takesDoubleI ? 'ii' : 'i';
       return {
         gender: 'fem',
@@ -822,7 +1438,6 @@ function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
     // Feminine ending in -ja (e.g. lekcja, stacja, szyja, żmija, nadzieja)
     if (clean.endsWith('ja')) {
       if (/[aeiouy]ja$/i.test(clean)) {
-        // Vowel + ja: szyja -> szyi, żmija -> żmii, nadzieja -> nadziei
         const stemWithoutJa = clean.slice(0, -2);
         return {
           gender: 'fem',
@@ -832,7 +1447,6 @@ function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
           distractors: [stemWithoutJa + 'ją', clean],
         };
       } else {
-        // Consonant + ja: lekcja -> lekcji, stacja -> stacji
         const stemWithoutA = clean.slice(0, -1);
         return {
           gender: 'fem',
@@ -844,10 +1458,9 @@ function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
       }
     }
 
-    // Regular feminine in -a: pralka, kurtka, flaga, szkoła, woda, sobota
+    // Regular feminine in -a: pralka, kurtka, flaga, szkoła, woda, sobota, choinka
     const stem = clean.slice(0, -1);
     const stemLast = stem.slice(-1);
-    // In Polish, after k, g, l write -i, after hard consonants write -y
     const dEnding = stemLast === 'k' || stemLast === 'g' || stemLast === 'l' ? 'i' : 'y';
     return {
       gender: 'fem',
@@ -858,7 +1471,7 @@ function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
     };
   }
 
-  // Neuter in -o or -e
+  // Neuter in -o, -e, -ę, or -um
   if (lastChar === 'o' || lastChar === 'e' || lastChar === 'ę') {
     const stem = clean.slice(0, -1);
     return {
@@ -869,66 +1482,68 @@ function generateAlgorithmicDeclension(rawWord: string): RawDeclensionEntry {
       distractors: [stem + 'em', stem + 'u'],
     };
   }
-
-  // Masculine words
-  const isPerson = isPersonOrProfession(clean);
-  const isAnimal = /^(pies|kot|orzel|orzeł|ptak|smok|wilk|kon|koń|lew|tygrys|slon|słoń|niedzwiedz|niedźwiedź|zubr|żubr|bocian|jez|jeż|lis|zajac|zając|waz|wąż|delfin|rekin|wieloryb|zuraw|żuraw|wrobel|wróbel|golab|gołąb|kogut|kaczor|indyk|chomik|krolik|królik|zolw|żółw|bobr|bóbr|kret|dzik|borsuk|hipopotam|nosorozec|nosorożec|strus|struś)/i.test(clean);
-  const isLikelyAnim = isPerson || isAnimal;
-
-  // Masculine personal nouns ending in -a (kierowca, artysta, programista, kolega, tata)
-  if (isPerson && clean.endsWith('a')) {
-    const stem = clean.slice(0, -1);
-    const stemLast = stem.slice(-1);
-    const dEnding = stemLast === 'k' || stemLast === 'g' || stemLast === 'l' ? 'i' : 'y';
+  if (clean.endsWith('um') && clean.length > 3) {
     return {
-      gender: 'masc_anim',
+      gender: 'neut',
       m: clean,
-      d: stem + dEnding,
-      b: stem + 'ę',
-      distractors: [stem + 'ą', stem + 'e'],
+      d: clean,
+      b: clean,
+      distractors: [clean + 'em', clean + 'a'],
     };
   }
 
+  // Masculine words (consonant endings)
+  const isAnimal = MASCULINE_ANIMAL_REGEX.test(clean);
+  const isLikelyAnim = isPerson || isAnimal;
   const gender: PolishGrammarGender = isLikelyAnim ? 'masc_anim' : 'masc_inanim';
 
-  // In Polish:
-  // 1. ALL animate masculine nouns (people, professions, animals) ALWAYS take -a in Dopełniacz!
-  //    (naukowiec -> naukowca, piłkarz -> piłkarza, astronom -> astronoma, lekarz -> lekarza, pies -> psa, kot -> kota)
-  // 2. Diminutives, tools, everyday items, electronic devices in -ik, -yk, -ak, -or, -er, -ar, -arz, -acz, -ek, -om, -ant, -ent, -iec
+  // Concrete countable masculine nouns & diminutives that take -a in Dopełniacz
   const takesAInDopelniacz =
     isLikelyAnim ||
-    /(ik|yk|ak|or|er|ar|arz|acz|fon|top|let|ot|ek|iec|ant|ent|om|ist)$/i.test(clean) ||
-    /^(telewizor|komputer|czajnik|laptop|smartfon|tablet|pilot|toster|mikser|blender|odkurzacz|zegar|zegarek|talerz|parasol|dolar|funt|zloty|złoty|klucz|noż|nóż|widelec|garnek|dzbanek)/i.test(clean);
+    /(ik|yk|ak|acz|fon|top|let|ot|ek|iec|nik|arz|eń|ień|czek|szek|łek|lek|nek|rek|dek|tek|bek|pek|gek|żek|zek|cek|dżek)$/i.test(clean) ||
+    /^(komin|kominek|młyn|mlyn|dzban|banan|kasztan|tulipan|melon|ogon|piernik|dzwonek|worek|klucz|nóż|noz|widelec|talerz|garnek|kubek|fotel|telewizor|komputer|czajnik|laptop|smartfon|tablet|pilot|toster|mikser|blender|odkurzacz|zegar|zegarek|parasol|dolar|funt|złoty|zloty|świerk|swierk|krzak|kwiatek|listek|pączek|paczek|cukierek|lizak|batonik|ogórek|ogorek|pomidor|ziemniak|burak|grzyb|orzech|guzik|koralik|klocek|szalik|but|sweter|płaszcz|plaszcz|kapelusz|kalosz|palec|nos|ząb|zab|liść|lisc|sopel|opłatek|oplatek|łańcuch|lancuch|traktor)/i.test(clean);
+
+  // Abstract / uncountable / place nouns ending in -ek or -or/-er that take -u instead of -a
+  const prefersUInDopelniacz =
+    /(unek|kolor|humor|honor|deser|papier|numer|motor|rower|wieczór|wieczor|dwór|dwor|chór|chor|bór|bor|zamek|statek|budynek|rynek|przystanek|skutek|wyjątek|wyjatek|początek|poczatek|porządek|porzadek|rozsądek|rozsadek|majątek|majatek|wysiłek|wysilek|zabytek|użytek|pożytek|prezent|list|śnieg|snieg|mróz|mroz|lód|lod|las|dach|stół|stol|dom|zeszyt|długopis|dlugopis|alfabet|telefon)$/i.test(clean);
+
+  const softened = softenMasculineStem(clean);
 
   let dForm: string;
-  if (clean.endsWith('iec')) {
-    // Suffix -iec: fleeting 'e' drops out (naukowiec -> naukowca, chłopiec -> chłopca, sportowiec -> sportowca)
+  if (clean.endsWith('iec') && clean.length > 4) {
+    // Suffix -iec: fleeting 'e' drops out (naukowiec -> naukowca, chłopiec -> chłopca, makowiec -> makowca)
     const baseStem = clean.slice(0, -3);
     dForm = baseStem + 'ca';
-  } else if (clean.endsWith('ek') && clean.length > 3) {
-    // Fleeting 'e' in -ek (ołówek -> ołówka, dziadek -> dziadka, wujek -> wujka)
-    const baseStem = clean.slice(0, -2);
-    dForm = baseStem + 'ka';
-  } else if (takesAInDopelniacz) {
-    dForm = clean + 'a';
+  } else if (clean.endsWith('unek') && clean.length > 5) {
+    // -unek drops fleeting 'e' and takes -u (rysunek -> rysunku, pakunek -> pakunku, upominek -> upominku)
+    dForm = clean.slice(0, -2) + 'ku';
+  } else if (prefersUInDopelniacz && clean.endsWith('ek') && clean.length > 4) {
+    // zamek -> zamku, statek -> statku, budynek -> budynku, rynek -> rynku
+    dForm = clean.slice(0, -2) + 'ku';
+  } else if (/[^aeiouyąęó]ek$/i.test(clean) && clean.length >= 5 && !clean.endsWith('wiek')) {
+    // Fleeting 'e' in -ek (ołówek -> ołówka, kominek -> kominka, bałwanek -> bałwanka, dziadek -> dziadka)
+    dForm = clean.slice(0, -2) + 'ka';
+  } else if (clean.endsWith('eł') && clean.length >= 4 && clean !== 'anioł') {
+    // Fleeting 'e' in -eł (orzeł -> orła, osioł -> osła? wait osioł is oł)
+    dForm = clean.slice(0, -2) + 'ła';
+  } else if (clean === 'wujek' || clean === 'piesek' || clean === 'kotek') {
+    dForm = clean.slice(0, -2) + 'ka';
+  } else if (takesAInDopelniacz && !prefersUInDopelniacz) {
+    dForm = softened + 'a';
   } else {
-    dForm = clean + 'u';
+    dForm = softened + 'u';
   }
 
-  // Biernik: In Polish for ALL animate & personal masculine nouns:
-  // BIERNIK = DOPEŁNIACZ (końcówka -a, np. widzę naukowca, piłkarza, astronoma, psa)!
-  // For inanimate masculine nouns: BIERNIK = MIANOWNIK (np. widzę telefon, komputer, stół)!
+  // Biernik: For ALL animate & personal masculine nouns -> Biernik = Dopełniacz (-a);
+  // For inanimate masculine nouns -> Biernik = Mianownik
   const bForm = isLikelyAnim ? dForm : clean;
 
-  const distractors = [clean + 'em'];
+  const distractors: string[] = [softened + 'em'];
   if (isLikelyAnim) {
-    distractors.push(clean + 'owi');
+    distractors.push(softened + 'owi');
   } else {
-    if (clean.endsWith('or') || clean.endsWith('er')) {
-      distractors.push(clean.slice(0, -1) + 'ze');
-    } else {
-      distractors.push(clean + 'u');
-    }
+    const alt = dForm.endsWith('u') ? softened + 'a' : softened + 'u';
+    if (alt !== dForm) distractors.push(alt);
   }
 
   return {
@@ -1530,12 +2145,12 @@ const CURATED_CASE_CHALLENGES: Record<
       fullSentence: 'W naszym domu jest piękna kuchnia.',
     },
     dopelniacz: {
-      prefix: 'Nie ma mojej ',
+      prefix: 'W starej drewnianej chatce nie ma jeszcze ',
       stem: 'kuchn',
       missing: 'i',
       suffix: '!',
       fullWord: 'kuchni',
-      fullSentence: 'Nie ma mojej kuchni!',
+      fullSentence: 'W starej drewnianej chatce nie ma jeszcze kuchni!',
     },
     biernik: {
       prefix: 'Przez otwarte drzwi oglądam jasną ',
@@ -2199,7 +2814,7 @@ const CURATED_CASE_CHALLENGES: Record<
   WISŁA: {
     mianownik: {
       prefix: 'Przez całą Polskę płynie piękna rzeka ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'a',
       suffix: '.',
       fullWord: 'Wisła',
@@ -2207,7 +2822,7 @@ const CURATED_CASE_CHALLENGES: Record<
     },
     dopelniacz: {
       prefix: 'W Krakowie nie ma mostu bez widoku ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'y',
       suffix: '!',
       fullWord: 'Wisły',
@@ -2215,7 +2830,7 @@ const CURATED_CASE_CHALLENGES: Record<
     },
     biernik: {
       prefix: 'Podczas rejsu statkiem przepływamy szeroką ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'ę',
       suffix: '.',
       fullWord: 'Wisłę',
@@ -2225,7 +2840,7 @@ const CURATED_CASE_CHALLENGES: Record<
   WISLA: {
     mianownik: {
       prefix: 'Przez całą Polskę płynie piękna rzeka ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'a',
       suffix: '.',
       fullWord: 'Wisła',
@@ -2233,7 +2848,7 @@ const CURATED_CASE_CHALLENGES: Record<
     },
     dopelniacz: {
       prefix: 'W Krakowie nie ma mostu bez widoku ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'y',
       suffix: '!',
       fullWord: 'Wisły',
@@ -2241,7 +2856,7 @@ const CURATED_CASE_CHALLENGES: Record<
     },
     biernik: {
       prefix: 'Podczas rejsu statkiem przepływamy szeroką ',
-      stem: 'wisł',
+      stem: 'Wisł',
       missing: 'ę',
       suffix: '.',
       fullWord: 'Wisłę',
@@ -2404,6 +3019,1228 @@ const CURATED_CASE_CHALLENGES: Record<
       fullSentence: 'Na ścianie z szacunkiem oglądamy godło.',
     },
   },
+  KOMIN: {
+    mianownik: {
+      prefix: 'Na ceglanym dachu domu stoi wysoki ',
+      stem: 'kom',
+      missing: 'in',
+      suffix: '.',
+      fullWord: 'komin',
+      fullSentence: 'Na ceglanym dachu domu stoi wysoki komin.',
+    },
+    dopelniacz: {
+      prefix: 'W nowym namiocie w lesie wcale nie ma ',
+      stem: 'kom',
+      missing: 'ina',
+      suffix: '!',
+      fullWord: 'komina',
+      fullSentence: 'W nowym namiocie w lesie wcale nie ma komina!',
+    },
+    biernik: {
+      prefix: 'Przez okno w zimowy poranek widzę zaśnieżony ',
+      stem: 'kom',
+      missing: 'in',
+      suffix: '.',
+      fullWord: 'komin',
+      fullSentence: 'Przez okno w zimowy poranek widzę zaśnieżony komin.',
+    },
+  },
+  KOMINEK: {
+    mianownik: {
+      prefix: 'W przytulnym salonie przyjemnie grzeje ',
+      stem: 'kom',
+      missing: 'inek',
+      suffix: '.',
+      fullWord: 'kominek',
+      fullSentence: 'W przytulnym salonie przyjemnie grzeje kominek.',
+    },
+    dopelniacz: {
+      prefix: 'W letnim domku nad morzem nie ma ',
+      stem: 'kom',
+      missing: 'inka',
+      suffix: '!',
+      fullWord: 'kominka',
+      fullSentence: 'W letnim domku nad morzem nie ma kominka!',
+    },
+    biernik: {
+      prefix: 'W mroźny wieczór chętnie rozpalamy ',
+      stem: 'kom',
+      missing: 'inek',
+      suffix: '.',
+      fullWord: 'kominek',
+      fullSentence: 'W mroźny wieczór chętnie rozpalamy kominek.',
+    },
+  },
+  KOMINIARZ: {
+    mianownik: {
+      prefix: 'Po wysokim dachu ostrożnie chodzi wesoły ',
+      stem: 'komini',
+      missing: 'arz',
+      suffix: '.',
+      fullWord: 'kominiarz',
+      fullSentence: 'Po wysokim dachu ostrożnie chodzi wesoły kominiarz.',
+    },
+    dopelniacz: {
+      prefix: 'Dzisiaj na naszej ulicy jeszcze nie ma ',
+      stem: 'komini',
+      missing: 'arza',
+      suffix: '!',
+      fullWord: 'kominiarza',
+      fullSentence: 'Dzisiaj na naszej ulicy jeszcze nie ma kominiarza!',
+    },
+    biernik: {
+      prefix: 'Na szczęście łapiemy za guzik, gdy spotykamy ',
+      stem: 'komini',
+      missing: 'arza',
+      suffix: '.',
+      fullWord: 'kominiarza',
+      fullSentence: 'Na szczęście łapiemy za guzik, gdy spotykamy kominiarza.',
+    },
+  },
+  MIKOŁAJ: {
+    mianownik: {
+      prefix: 'Z workiem pełnym prezentów przybywa Święty ',
+      stem: 'Mikoł',
+      missing: 'aj',
+      suffix: '.',
+      fullWord: 'Mikołaj',
+      fullSentence: 'Z workiem pełnym prezentów przybywa Święty Mikołaj.',
+    },
+    dopelniacz: {
+      prefix: 'W listopadzie w klasie jeszcze nie ma ',
+      stem: 'Mikoł',
+      missing: 'aja',
+      suffix: '!',
+      fullWord: 'Mikołaja',
+      fullSentence: 'W listopadzie w klasie jeszcze nie ma Mikołaja!',
+    },
+    biernik: {
+      prefix: 'W grudniowy wieczór z radością witamy ',
+      stem: 'Mikoł',
+      missing: 'aja',
+      suffix: '.',
+      fullWord: 'Mikołaja',
+      fullSentence: 'W grudniowy wieczór z radością witamy Mikołaja.',
+    },
+  },
+  MIKOLAJ: {
+    mianownik: {
+      prefix: 'Z workiem pełnym prezentów przybywa Święty ',
+      stem: 'Mikoł',
+      missing: 'aj',
+      suffix: '.',
+      fullWord: 'Mikołaj',
+      fullSentence: 'Z workiem pełnym prezentów przybywa Święty Mikołaj.',
+    },
+    dopelniacz: {
+      prefix: 'W listopadzie w klasie jeszcze nie ma ',
+      stem: 'Mikoł',
+      missing: 'aja',
+      suffix: '!',
+      fullWord: 'Mikołaja',
+      fullSentence: 'W listopadzie w klasie jeszcze nie ma Mikołaja!',
+    },
+    biernik: {
+      prefix: 'W grudniowy wieczór z radością witamy ',
+      stem: 'Mikoł',
+      missing: 'aja',
+      suffix: '.',
+      fullWord: 'Mikołaja',
+      fullSentence: 'W grudniowy wieczór z radością witamy Mikołaja.',
+    },
+  },
+  PREZENT: {
+    mianownik: {
+      prefix: 'Pod świąteczną choinką błyszczy kolorowy ',
+      stem: 'prez',
+      missing: 'ent',
+      suffix: '.',
+      fullWord: 'prezent',
+      fullSentence: 'Pod świąteczną choinką błyszczy kolorowy prezent.',
+    },
+    dopelniacz: {
+      prefix: 'W pustej świątecznej skarpecie jeszcze nie ma ',
+      stem: 'prez',
+      missing: 'entu',
+      suffix: '!',
+      fullWord: 'prezentu',
+      fullSentence: 'W pustej świątecznej skarpecie jeszcze nie ma prezentu!',
+    },
+    biernik: {
+      prefix: 'Dla młodszego brata starannie pakuję ',
+      stem: 'prez',
+      missing: 'ent',
+      suffix: '.',
+      fullWord: 'prezent',
+      fullSentence: 'Dla młodszego brata starannie pakuję prezent.',
+    },
+  },
+  CHOINKA: {
+    mianownik: {
+      prefix: 'W rogu pokoju pięknie pachnie zielona ',
+      stem: 'choink',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'choinka',
+      fullSentence: 'W rogu pokoju pięknie pachnie zielona choinka.',
+    },
+    dopelniacz: {
+      prefix: 'Latem na środku naszego salonu nie ma ',
+      stem: 'choink',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'choinki',
+      fullSentence: 'Latem na środku naszego salonu nie ma choinki!',
+    },
+    biernik: {
+      prefix: 'Przed świętami cała rodzina ubiera ',
+      stem: 'choink',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'choinkę',
+      fullSentence: 'Przed świętami cała rodzina ubiera choinkę.',
+    },
+  },
+  RENIFER: {
+    mianownik: {
+      prefix: 'Czerwony nos ma najszybszy w zaprzęgu ',
+      stem: 'renif',
+      missing: 'er',
+      suffix: '.',
+      fullWord: 'renifer',
+      fullSentence: 'Czerwony nos ma najszybszy w zaprzęgu renifer.',
+    },
+    dopelniacz: {
+      prefix: 'W miejskim zoo obok domu nie ma ',
+      stem: 'renif',
+      missing: 'era',
+      suffix: '!',
+      fullWord: 'renifera',
+      fullSentence: 'W miejskim zoo obok domu nie ma renifera!',
+    },
+    biernik: {
+      prefix: 'Na zimowej kartce pocztowej rysuję wesołego ',
+      stem: 'renif',
+      missing: 'era',
+      suffix: '.',
+      fullWord: 'renifera',
+      fullSentence: 'Na zimowej kartce pocztowej rysuję wesołego renifera.',
+    },
+  },
+  ELF: {
+    mianownik: {
+      prefix: 'W fabryce zabawek pilnie pracuje mały ',
+      stem: 'el',
+      missing: 'f',
+      suffix: '.',
+      fullWord: 'elf',
+      fullSentence: 'W fabryce zabawek pilnie pracuje mały elf.',
+    },
+    dopelniacz: {
+      prefix: 'W naszej szkolnej klasie nie ma prawdziwego ',
+      stem: 'elf',
+      missing: 'a',
+      suffix: '!',
+      fullWord: 'elfa',
+      fullSentence: 'W naszej szkolnej klasie nie ma prawdziwego elfa!',
+    },
+    biernik: {
+      prefix: 'W zimowej bajce poznajemy bardzo pracowitego ',
+      stem: 'elf',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'elfa',
+      fullSentence: 'W zimowej bajce poznajemy bardzo pracowitego elfa.',
+    },
+  },
+  BAŁWAN: {
+    mianownik: {
+      prefix: 'Z marchewkowym nosem stoi na podwórku ',
+      stem: 'bałw',
+      missing: 'an',
+      suffix: '.',
+      fullWord: 'bałwan',
+      fullSentence: 'Z marchewkowym nosem stoi na podwórku bałwan.',
+    },
+    dopelniacz: {
+      prefix: 'Gdy przychodzi ciepła wiosna, nie ma już ',
+      stem: 'bałw',
+      missing: 'ana',
+      suffix: '!',
+      fullWord: 'bałwana',
+      fullSentence: 'Gdy przychodzi ciepła wiosna, nie ma już bałwana!',
+    },
+    biernik: {
+      prefix: 'Ze świeżego białego śniegu lepimy wesołego ',
+      stem: 'bałw',
+      missing: 'ana',
+      suffix: '.',
+      fullWord: 'bałwana',
+      fullSentence: 'Ze świeżego białego śniegu lepimy wesołego bałwana.',
+    },
+  },
+  BALWAN: {
+    mianownik: {
+      prefix: 'Z marchewkowym nosem stoi na podwórku ',
+      stem: 'bałw',
+      missing: 'an',
+      suffix: '.',
+      fullWord: 'bałwan',
+      fullSentence: 'Z marchewkowym nosem stoi na podwórku bałwan.',
+    },
+    dopelniacz: {
+      prefix: 'Gdy przychodzi ciepła wiosna, nie ma już ',
+      stem: 'bałw',
+      missing: 'ana',
+      suffix: '!',
+      fullWord: 'bałwana',
+      fullSentence: 'Gdy przychodzi ciepła wiosna, nie ma już bałwana!',
+    },
+    biernik: {
+      prefix: 'Ze świeżego białego śniegu lepimy wesołego ',
+      stem: 'bałw',
+      missing: 'ana',
+      suffix: '.',
+      fullWord: 'bałwana',
+      fullSentence: 'Ze świeżego białego śniegu lepimy wesołego bałwana.',
+    },
+  },
+  ANIOŁ: {
+    mianownik: {
+      prefix: 'Na samym czubku choinki błyszczy złoty ',
+      stem: 'ani',
+      missing: 'oł',
+      suffix: '.',
+      fullWord: 'anioł',
+      fullSentence: 'Na samym czubku choinki błyszczy złoty anioł.',
+    },
+    dopelniacz: {
+      prefix: 'Na tej gałązce brakuje jeszcze papierowego ',
+      stem: 'anioł',
+      missing: 'a',
+      suffix: '!',
+      fullWord: 'anioła',
+      fullSentence: 'Na tej gałązce brakuje jeszcze papierowego anioła!',
+    },
+    biernik: {
+      prefix: 'Podczas jasełek z uwagą oglądamy skrzydlatego ',
+      stem: 'anioł',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'anioła',
+      fullSentence: 'Podczas jasełek z uwagą oglądamy skrzydlatego anioła.',
+    },
+  },
+  ANIOL: {
+    mianownik: {
+      prefix: 'Na samym czubku choinki błyszczy złoty ',
+      stem: 'ani',
+      missing: 'oł',
+      suffix: '.',
+      fullWord: 'anioł',
+      fullSentence: 'Na samym czubku choinki błyszczy złoty anioł.',
+    },
+    dopelniacz: {
+      prefix: 'Na tej gałązce brakuje jeszcze papierowego ',
+      stem: 'anioł',
+      missing: 'a',
+      suffix: '!',
+      fullWord: 'anioła',
+      fullSentence: 'Na tej gałązce brakuje jeszcze papierowego anioła!',
+    },
+    biernik: {
+      prefix: 'Podczas jasełek z uwagą oglądamy skrzydlatego ',
+      stem: 'anioł',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'anioła',
+      fullSentence: 'Podczas jasełek z uwagą oglądamy skrzydlatego anioła.',
+    },
+  },
+  ŚNIEG: {
+    mianownik: {
+      prefix: 'Z zimowego nieba cicho prószy biały ',
+      stem: 'śnie',
+      missing: 'g',
+      suffix: '.',
+      fullWord: 'śnieg',
+      fullSentence: 'Z zimowego nieba cicho prószy biały śnieg.',
+    },
+    dopelniacz: {
+      prefix: 'Na słonecznej plaży w Kalifornii nie ma ',
+      stem: 'śnie',
+      missing: 'gu',
+      suffix: '!',
+      fullWord: 'śniegu',
+      fullSentence: 'Na słonecznej plaży w Kalifornii nie ma śniegu!',
+    },
+    biernik: {
+      prefix: 'Przez okno w górach podziwiamy puszysty ',
+      stem: 'śnie',
+      missing: 'g',
+      suffix: '.',
+      fullWord: 'śnieg',
+      fullSentence: 'Przez okno w górach podziwiamy puszysty śnieg.',
+    },
+  },
+  SNIEG: {
+    mianownik: {
+      prefix: 'Z zimowego nieba cicho prószy biały ',
+      stem: 'śnie',
+      missing: 'g',
+      suffix: '.',
+      fullWord: 'śnieg',
+      fullSentence: 'Z zimowego nieba cicho prószy biały śnieg.',
+    },
+    dopelniacz: {
+      prefix: 'Na słonecznej plaży w Kalifornii nie ma ',
+      stem: 'śnie',
+      missing: 'gu',
+      suffix: '!',
+      fullWord: 'śniegu',
+      fullSentence: 'Na słonecznej plaży w Kalifornii nie ma śniegu!',
+    },
+    biernik: {
+      prefix: 'Przez okno w górach podziwiamy puszysty ',
+      stem: 'śnie',
+      missing: 'g',
+      suffix: '.',
+      fullWord: 'śnieg',
+      fullSentence: 'Przez okno w górach podziwiamy puszysty śnieg.',
+    },
+  },
+  PIERNIK: {
+    mianownik: {
+      prefix: 'W kuchni pysznie pachnie korzenny ',
+      stem: 'piern',
+      missing: 'ik',
+      suffix: '.',
+      fullWord: 'piernik',
+      fullSentence: 'W kuchni pysznie pachnie korzenny piernik.',
+    },
+    dopelniacz: {
+      prefix: 'Na pustym talerzyku nie ma już ani kawałka ',
+      stem: 'piern',
+      missing: 'ika',
+      suffix: '!',
+      fullWord: 'piernika',
+      fullSentence: 'Na pustym talerzyku nie ma już ani kawałka piernika!',
+    },
+    biernik: {
+      prefix: 'Lukrem i posypką ozdabiamy upieczony ',
+      stem: 'piern',
+      missing: 'ik',
+      suffix: '.',
+      fullWord: 'piernik',
+      fullSentence: 'Lukrem i posypką ozdabiamy upieczony piernik.',
+    },
+  },
+  DZWONEK: {
+    mianownik: {
+      prefix: 'Na saniach wesoło dźwięczy srebrny ',
+      stem: 'dzwon',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'dzwonek',
+      fullSentence: 'Na saniach wesoło dźwięczy srebrny dzwonek.',
+    },
+    dopelniacz: {
+      prefix: 'Na przerwie w klasie nie słychać szkolnego ',
+      stem: 'dzwon',
+      missing: 'ka',
+      suffix: '!',
+      fullWord: 'dzwonka',
+      fullSentence: 'Na przerwie w klasie nie słychać szkolnego dzwonka!',
+    },
+    biernik: {
+      prefix: 'Na gałązce choinki zawieszamy błyszczący ',
+      stem: 'dzwon',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'dzwonek',
+      fullSentence: 'Na gałązce choinki zawieszamy błyszczący dzwonek.',
+    },
+  },
+  WOREK: {
+    mianownik: {
+      prefix: 'Przy kominku leży ciężki czerwony ',
+      stem: 'wor',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'worek',
+      fullSentence: 'Przy kominku leży ciężki czerwony worek.',
+    },
+    dopelniacz: {
+      prefix: 'Bez dużego, pojemnego ',
+      stem: 'wor',
+      missing: 'ka',
+      suffix: ' trudno zanieść zabawki!',
+      fullWord: 'worka',
+      fullSentence: 'Bez dużego, pojemnego worka trudno zanieść zabawki!',
+    },
+    biernik: {
+      prefix: 'Po zajęciach sportowych zabieram ze sobą ',
+      stem: 'wor',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'worek',
+      fullSentence: 'Po zajęciach sportowych zabieram ze sobą worek.',
+    },
+  },
+  LIST: {
+    mianownik: {
+      prefix: 'Na biurku leży starannie napisany ',
+      stem: 'lis',
+      missing: 't',
+      suffix: '.',
+      fullWord: 'list',
+      fullSentence: 'Na biurku leży starannie napisany list.',
+    },
+    dopelniacz: {
+      prefix: 'W skrzynce pocztowej dzisiaj nie ma ',
+      stem: 'lis',
+      missing: 'tu',
+      suffix: '!',
+      fullWord: 'listu',
+      fullSentence: 'W skrzynce pocztowej dzisiaj nie ma listu!',
+    },
+    biernik: {
+      prefix: 'Przed świętami z życzeniami wysyłam ',
+      stem: 'lis',
+      missing: 't',
+      suffix: '.',
+      fullWord: 'list',
+      fullSentence: 'Przed świętami z życzeniami wysyłam list.',
+    },
+  },
+  GWIAZDA: {
+    mianownik: {
+      prefix: 'Na nocnym niebie jasno świeci pierwsza ',
+      stem: 'gwiazd',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'gwiazda',
+      fullSentence: 'Na nocnym niebie jasno świeci pierwsza gwiazda.',
+    },
+    dopelniacz: {
+      prefix: 'W pochmurną noc na niebie nie widać żadnej ',
+      stem: 'gwiazd',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'gwiazdy',
+      fullSentence: 'W pochmurną noc na niebie nie widać żadnej gwiazdy!',
+    },
+    biernik: {
+      prefix: 'Wieczorem na niebie z zachwytem podziwiamy złotą ',
+      stem: 'gwiazd',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'gwiazdę',
+      fullSentence: 'Wieczorem na niebie z zachwytem podziwiamy złotą gwiazdę.',
+    },
+  },
+  GWIAZDKA: {
+    mianownik: {
+      prefix: 'Ze złotego papieru wycięta jest piękna ',
+      stem: 'gwiazdk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'gwiazdka',
+      fullSentence: 'Ze złotego papieru wycięta jest piękna gwiazdka.',
+    },
+    dopelniacz: {
+      prefix: 'Na czubku tej małej choinki brakuje ',
+      stem: 'gwiazdk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'gwiazdki',
+      fullSentence: 'Na czubku tej małej choinki brakuje gwiazdki!',
+    },
+    biernik: {
+      prefix: 'Na rysunku zimowego nieba dorysowuję ',
+      stem: 'gwiazdk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'gwiazdkę',
+      fullSentence: 'Na rysunku zimowego nieba dorysowuję gwiazdkę.',
+    },
+  },
+  SKARPETA: {
+    mianownik: {
+      prefix: 'Nad ciepłym kominkiem wisi pasiasta ',
+      stem: 'skarpet',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'skarpeta',
+      fullSentence: 'Nad ciepłym kominkiem wisi pasiasta skarpeta.',
+    },
+    dopelniacz: {
+      prefix: 'W szufladzie brakuje jednej ciepłej ',
+      stem: 'skarpet',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'skarpety',
+      fullSentence: 'W szufladzie brakuje jednej ciepłej skarpety!',
+    },
+    biernik: {
+      prefix: 'Wieczorem przed kominkiem zawieszam wełnianą ',
+      stem: 'skarpet',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'skarpetę',
+      fullSentence: 'Wieczorem przed kominkiem zawieszam wełnianą skarpetę.',
+    },
+  },
+  ZIMA: {
+    mianownik: {
+      prefix: 'Po kolorowej jesieni przychodzi mroźna ',
+      stem: 'zim',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'zima',
+      fullSentence: 'Po kolorowej jesieni przychodzi mroźna zima.',
+    },
+    dopelniacz: {
+      prefix: 'W gorącym lipcu wcale nie ma ',
+      stem: 'zim',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'zimy',
+      fullSentence: 'W gorącym lipcu wcale nie ma zimy!',
+    },
+    biernik: {
+      prefix: 'Za narty, sanki i łyżwy dzieci lubią ',
+      stem: 'zim',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'zimę',
+      fullSentence: 'Za narty, sanki i łyżwy dzieci lubią zimę.',
+    },
+  },
+  BOMBKA: {
+    mianownik: {
+      prefix: 'Na zielonej gałązce wisi szklana ',
+      stem: 'bombk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'bombka',
+      fullSentence: 'Na zielonej gałązce wisi szklana bombka.',
+    },
+    dopelniacz: {
+      prefix: 'W tym pudełku nie ma już niebieskiej ',
+      stem: 'bombk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'bombki',
+      fullSentence: 'W tym pudełku nie ma już niebieskiej bombki!',
+    },
+    biernik: {
+      prefix: 'Ostrożnie zawieszam na choince błyszczącą ',
+      stem: 'bombk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'bombkę',
+      fullSentence: 'Ostrożnie zawieszam na choince błyszczącą bombkę.',
+    },
+  },
+  STÓŁ: {
+    mianownik: {
+      prefix: 'Na środku jadalni stoi duży dębowy ',
+      stem: 'st',
+      missing: 'ół',
+      suffix: '.',
+      fullWord: 'stół',
+      fullSentence: 'Na środku jadalni stoi duży dębowy stół.',
+    },
+    dopelniacz: {
+      prefix: 'W małym pokoiku zabaw nie ma dużego ',
+      stem: 'sto',
+      missing: 'łu',
+      suffix: '!',
+      fullWord: 'stołu',
+      fullSentence: 'W małym pokoiku zabaw nie ma dużego stołu!',
+    },
+    biernik: {
+      prefix: 'Przed rodzinnym obiadem nakrywamy ',
+      stem: 'st',
+      missing: 'ół',
+      suffix: '.',
+      fullWord: 'stół',
+      fullSentence: 'Przed rodzinnym obiadem nakrywamy stół.',
+    },
+  },
+  STOL: {
+    mianownik: {
+      prefix: 'Na środku jadalni stoi duży dębowy ',
+      stem: 'st',
+      missing: 'ół',
+      suffix: '.',
+      fullWord: 'stół',
+      fullSentence: 'Na środku jadalni stoi duży dębowy stół.',
+    },
+    dopelniacz: {
+      prefix: 'W małym pokoiku zabaw nie ma dużego ',
+      stem: 'sto',
+      missing: 'łu',
+      suffix: '!',
+      fullWord: 'stołu',
+      fullSentence: 'W małym pokoiku zabaw nie ma dużego stołu!',
+    },
+    biernik: {
+      prefix: 'Przed rodzinnym obiadem nakrywamy ',
+      stem: 'st',
+      missing: 'ół',
+      suffix: '.',
+      fullWord: 'stół',
+      fullSentence: 'Przed rodzinnym obiadem nakrywamy stół.',
+    },
+  },
+  SANKI: {
+    mianownik: {
+      prefix: 'Na zaśnieżonej górce stoją drewniane ',
+      stem: 'sank',
+      missing: 'i',
+      suffix: '.',
+      fullWord: 'sanki',
+      fullSentence: 'Na zaśnieżonej górce stoją drewniane sanki.',
+    },
+    dopelniacz: {
+      prefix: 'Gdy śnieg stopnieje, dzieci nie wyciągają ',
+      stem: 'san',
+      missing: 'ek',
+      suffix: '!',
+      fullWord: 'sanek',
+      fullSentence: 'Gdy śnieg stopnieje, dzieci nie wyciągają sanek!',
+    },
+    biernik: {
+      prefix: 'Po białym śniegu wesoło ciągniemy ',
+      stem: 'sank',
+      missing: 'i',
+      suffix: '.',
+      fullWord: 'sanki',
+      fullSentence: 'Po białym śniegu wesoło ciągniemy sanki.',
+    },
+  },
+  LAS: {
+    mianownik: {
+      prefix: 'Za naszą wioską szumi stary, sosnowy ',
+      stem: 'la',
+      missing: 's',
+      suffix: '.',
+      fullWord: 'las',
+      fullSentence: 'Za naszą wioską szumi stary, sosnowy las.',
+    },
+    dopelniacz: {
+      prefix: 'Na bezkresnej pustyni nigdzie nie ma ',
+      stem: 'la',
+      missing: 'su',
+      suffix: '!',
+      fullWord: 'lasu',
+      fullSentence: 'Na bezkresnej pustyni nigdzie nie ma lasu!',
+    },
+    biernik: {
+      prefix: 'Z okna pociągu podziwiamy zielony ',
+      stem: 'la',
+      missing: 's',
+      suffix: '.',
+      fullWord: 'las',
+      fullSentence: 'Z okna pociągu podziwiamy zielony las.',
+    },
+  },
+  WARSZAWA: {
+    mianownik: {
+      prefix: 'Nad rzeką Wisłą leży piękna ',
+      stem: 'Warszaw',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'Warszawa',
+      fullSentence: 'Nad rzeką Wisłą leży piękna Warszawa.',
+    },
+    dopelniacz: {
+      prefix: 'Na mapie Polski nie da się pomylić ',
+      stem: 'Warszaw',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'Warszawy',
+      fullSentence: 'Na mapie Polski nie da się pomylić Warszawy!',
+    },
+    biernik: {
+      prefix: 'Latem z klasą chętnie zwiedzamy ',
+      stem: 'Warszaw',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'Warszawę',
+      fullSentence: 'Latem z klasą chętnie zwiedzamy Warszawę.',
+    },
+  },
+  KRAKÓW: {
+    mianownik: {
+      prefix: 'Słynnym miastem ze Smokiem Wawelskim jest ',
+      stem: 'Krak',
+      missing: 'ów',
+      suffix: '.',
+      fullWord: 'Kraków',
+      fullSentence: 'Słynnym miastem ze Smokiem Wawelskim jest Kraków.',
+    },
+    dopelniacz: {
+      prefix: 'Turyści z całego świata nie omijają ',
+      stem: 'Krak',
+      missing: 'owa',
+      suffix: '!',
+      fullWord: 'Krakowa',
+      fullSentence: 'Turyści z całego świata nie omijają Krakowa!',
+    },
+    biernik: {
+      prefix: 'Podczas szkolnej wycieczki odwiedzamy ',
+      stem: 'Krak',
+      missing: 'ów',
+      suffix: '.',
+      fullWord: 'Kraków',
+      fullSentence: 'Podczas szkolnej wycieczki odwiedzamy Kraków.',
+    },
+  },
+  KRAKOW: {
+    mianownik: {
+      prefix: 'Słynnym miastem ze Smokiem Wawelskim jest ',
+      stem: 'Krak',
+      missing: 'ów',
+      suffix: '.',
+      fullWord: 'Kraków',
+      fullSentence: 'Słynnym miastem ze Smokiem Wawelskim jest Kraków.',
+    },
+    dopelniacz: {
+      prefix: 'Turyści z całego świata nie omijają ',
+      stem: 'Krak',
+      missing: 'owa',
+      suffix: '!',
+      fullWord: 'Krakowa',
+      fullSentence: 'Turyści z całego świata nie omijają Krakowa!',
+    },
+    biernik: {
+      prefix: 'Podczas szkolnej wycieczki odwiedzamy ',
+      stem: 'Krak',
+      missing: 'ów',
+      suffix: '.',
+      fullWord: 'Kraków',
+      fullSentence: 'Podczas szkolnej wycieczki odwiedzamy Kraków.',
+    },
+  },
+  KOLĘDA: {
+    mianownik: {
+      prefix: 'W świąteczny wieczór rozbrzmiewa piękna ',
+      stem: 'kolęd',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'kolęda',
+      fullSentence: 'W świąteczny wieczór rozbrzmiewa piękna kolęda.',
+    },
+    dopelniacz: {
+      prefix: 'W środku lata na koncercie nie śpiewa się ',
+      stem: 'kolęd',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'kolędy',
+      fullSentence: 'W środku lata na koncercie nie śpiewa się kolędy!',
+    },
+    biernik: {
+      prefix: 'Przy ubranej choince wspólnie śpiewamy ',
+      stem: 'kolęd',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'kolędę',
+      fullSentence: 'Przy ubranej choince wspólnie śpiewamy kolędę.',
+    },
+  },
+  KOLEDA: {
+    mianownik: {
+      prefix: 'W świąteczny wieczór rozbrzmiewa piękna ',
+      stem: 'kolęd',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'kolęda',
+      fullSentence: 'W świąteczny wieczór rozbrzmiewa piękna kolęda.',
+    },
+    dopelniacz: {
+      prefix: 'W środku lata na koncercie nie śpiewa się ',
+      stem: 'kolęd',
+      missing: 'y',
+      suffix: '!',
+      fullWord: 'kolędy',
+      fullSentence: 'W środku lata na koncercie nie śpiewa się kolędy!',
+    },
+    biernik: {
+      prefix: 'Przy ubranej choince wspólnie śpiewamy ',
+      stem: 'kolęd',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'kolędę',
+      fullSentence: 'Przy ubranej choince wspólnie śpiewamy kolędę.',
+    },
+  },
+  WIGILIA: {
+    mianownik: {
+      prefix: 'Dwudziestego czwartego grudnia obchodzona jest ',
+      stem: 'Wigil',
+      missing: 'ia',
+      suffix: '.',
+      fullWord: 'Wigilia',
+      fullSentence: 'Dwudziestego czwartego grudnia obchodzona jest Wigilia.',
+    },
+    dopelniacz: {
+      prefix: 'W listopadzie nie świętujemy jeszcze ',
+      stem: 'Wigil',
+      missing: 'ii',
+      suffix: '!',
+      fullWord: 'Wigilii',
+      fullSentence: 'W listopadzie nie świętujemy jeszcze Wigilii!',
+    },
+    biernik: {
+      prefix: 'Z całą rodziną przy stole przeżywamy ',
+      stem: 'Wigil',
+      missing: 'ię',
+      suffix: '.',
+      fullWord: 'Wigilię',
+      fullSentence: 'Z całą rodziną przy stole przeżywamy Wigilię.',
+    },
+  },
+  OPŁATEK: {
+    mianownik: {
+      prefix: 'Na białym obrusie wigilijnym leży ',
+      stem: 'opłat',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'opłatek',
+      fullSentence: 'Na białym obrusie wigilijnym leży opłatek.',
+    },
+    dopelniacz: {
+      prefix: 'Bez życzliwego podzielenia ',
+      stem: 'opłat',
+      missing: 'ka',
+      suffix: ' trudno zacząć wieczerzę!',
+      fullWord: 'opłatka',
+      fullSentence: 'Bez życzliwego podzielenia opłatka trudno zacząć wieczerzę!',
+    },
+    biernik: {
+      prefix: 'Składając najlepsze życzenia, trzymamy w dłoni ',
+      stem: 'opłat',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'opłatek',
+      fullSentence: 'Składając najlepsze życzenia, trzymamy w dłoni opłatek.',
+    },
+  },
+  OPLATEK: {
+    mianownik: {
+      prefix: 'Na białym obrusie wigilijnym leży ',
+      stem: 'opłat',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'opłatek',
+      fullSentence: 'Na białym obrusie wigilijnym leży opłatek.',
+    },
+    dopelniacz: {
+      prefix: 'Bez życzliwego podzielenia ',
+      stem: 'opłat',
+      missing: 'ka',
+      suffix: ' trudno zacząć wieczerzę!',
+      fullWord: 'opłatka',
+      fullSentence: 'Bez życzliwego podzielenia opłatka trudno zacząć wieczerzę!',
+    },
+    biernik: {
+      prefix: 'Składając najlepsze życzenia, trzymamy w dłoni ',
+      stem: 'opłat',
+      missing: 'ek',
+      suffix: '.',
+      fullWord: 'opłatek',
+      fullSentence: 'Składając najlepsze życzenia, trzymamy w dłoni opłatek.',
+    },
+  },
+  BARSZCZ: {
+    mianownik: {
+      prefix: 'W wazie na stole paruje czerwony ',
+      stem: 'barsz',
+      missing: 'cz',
+      suffix: '.',
+      fullWord: 'barszcz',
+      fullSentence: 'W wazie na stole paruje czerwony barszcz.',
+    },
+    dopelniacz: {
+      prefix: 'W tym garnku nie ma jeszcze ciepłego ',
+      stem: 'barsz',
+      missing: 'czu',
+      suffix: '!',
+      fullWord: 'barszczu',
+      fullSentence: 'W tym garnku nie ma jeszcze ciepłego barszczu!',
+    },
+    biernik: {
+      prefix: 'Z małymi uszkami chętnie jemy ',
+      stem: 'barsz',
+      missing: 'cz',
+      suffix: '.',
+      fullWord: 'barszcz',
+      fullSentence: 'Z małymi uszkami chętnie jemy barszcz.',
+    },
+  },
+  KARP: {
+    mianownik: {
+      prefix: 'W stawie spokojnie pływa srebrny ',
+      stem: 'kar',
+      missing: 'p',
+      suffix: '.',
+      fullWord: 'karp',
+      fullSentence: 'W stawie spokojnie pływa srebrny karp.',
+    },
+    dopelniacz: {
+      prefix: 'Na pustym talerzu nie ma jeszcze ',
+      stem: 'karp',
+      missing: 'ia',
+      suffix: '!',
+      fullWord: 'karpia',
+      fullSentence: 'Na pustym talerzu nie ma jeszcze karpia!',
+    },
+    biernik: {
+      prefix: 'W przejrzystej wodzie stawu zauważam ',
+      stem: 'karp',
+      missing: 'ia',
+      suffix: '.',
+      fullWord: 'karpia',
+      fullSentence: 'W przejrzystej wodzie stawu zauważam karpia.',
+    },
+  },
+  RĘKAWICZKA: {
+    mianownik: {
+      prefix: 'Na sankach zgubiła się wełniana ',
+      stem: 'rękawiczk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'rękawiczka',
+      fullSentence: 'Na sankach zgubiła się wełniana rękawiczka.',
+    },
+    dopelniacz: {
+      prefix: 'W kieszeni kurtki brakuje drugiej ',
+      stem: 'rękawiczk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'rękawiczki',
+      fullSentence: 'W kieszeni kurtki brakuje drugiej rękawiczki!',
+    },
+    biernik: {
+      prefix: 'Zanim wyjdę na śnieg, wkładam ciepłą ',
+      stem: 'rękawiczk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'rękawiczkę',
+      fullSentence: 'Zanim wyjdę na śnieg, wkładam ciepłą rękawiczkę.',
+    },
+  },
+  REKAWICZKA: {
+    mianownik: {
+      prefix: 'Na sankach zgubiła się wełniana ',
+      stem: 'rękawiczk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'rękawiczka',
+      fullSentence: 'Na sankach zgubiła się wełniana rękawiczka.',
+    },
+    dopelniacz: {
+      prefix: 'W kieszeni kurtki brakuje drugiej ',
+      stem: 'rękawiczk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'rękawiczki',
+      fullSentence: 'W kieszeni kurtki brakuje drugiej rękawiczki!',
+    },
+    biernik: {
+      prefix: 'Zanim wyjdę na śnieg, wkładam ciepłą ',
+      stem: 'rękawiczk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'rękawiczkę',
+      fullSentence: 'Zanim wyjdę na śnieg, wkładam ciepłą rękawiczkę.',
+    },
+  },
+  SWETER: {
+    mianownik: {
+      prefix: 'W szafie wisi miękki, zimowy ',
+      stem: 'swet',
+      missing: 'er',
+      suffix: '.',
+      fullWord: 'sweter',
+      fullSentence: 'W szafie wisi miękki, zimowy sweter.',
+    },
+    dopelniacz: {
+      prefix: 'W letniej walizce nad morze nie ma grubego ',
+      stem: 'swet',
+      missing: 'ra',
+      suffix: '!',
+      fullWord: 'swetra',
+      fullSentence: 'W letniej walizce nad morze nie ma grubego swetra!',
+    },
+    biernik: {
+      prefix: 'W chłodny poranek wkładam ciepły ',
+      stem: 'swet',
+      missing: 'er',
+      suffix: '.',
+      fullWord: 'sweter',
+      fullSentence: 'W chłodny poranek wkładam ciepły sweter.',
+    },
+  },
+  ŁAŃCUCH: {
+    mianownik: {
+      prefix: 'Wokół choinki wije się długi papierowy ',
+      stem: 'łańcu',
+      missing: 'ch',
+      suffix: '.',
+      fullWord: 'łańcuch',
+      fullSentence: 'Wokół choinki wije się długi papierowy łańcuch.',
+    },
+    dopelniacz: {
+      prefix: 'Na tej gałązce brakuje złotego ',
+      stem: 'łańcu',
+      missing: 'cha',
+      suffix: '!',
+      fullWord: 'łańcucha',
+      fullSentence: 'Na tej gałązce brakuje złotego łańcucha!',
+    },
+    biernik: {
+      prefix: 'Na lekcji plastyki sklejamy kolorowy ',
+      stem: 'łańcu',
+      missing: 'ch',
+      suffix: '.',
+      fullWord: 'łańcuch',
+      fullSentence: 'Na lekcji plastyki sklejamy kolorowy łańcuch.',
+    },
+  },
+  LANCUCH: {
+    mianownik: {
+      prefix: 'Wokół choinki wije się długi papierowy ',
+      stem: 'łańcu',
+      missing: 'ch',
+      suffix: '.',
+      fullWord: 'łańcuch',
+      fullSentence: 'Wokół choinki wije się długi papierowy łańcuch.',
+    },
+    dopelniacz: {
+      prefix: 'Na tej gałązce brakuje złotego ',
+      stem: 'łańcu',
+      missing: 'cha',
+      suffix: '!',
+      fullWord: 'łańcucha',
+      fullSentence: 'Na tej gałązce brakuje złotego łańcucha!',
+    },
+    biernik: {
+      prefix: 'Na lekcji plastyki sklejamy kolorowy ',
+      stem: 'łańcu',
+      missing: 'ch',
+      suffix: '.',
+      fullWord: 'łańcuch',
+      fullSentence: 'Na lekcji plastyki sklejamy kolorowy łańcuch.',
+    },
+  },
+  ŚWIECZKA: {
+    mianownik: {
+      prefix: 'Na świątecznym stole jasno płonie ',
+      stem: 'świeczk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'świeczka',
+      fullSentence: 'Na świątecznym stole jasno płonie świeczka.',
+    },
+    dopelniacz: {
+      prefix: 'Na urodzinowym torcie nie ma jeszcze jednej ',
+      stem: 'świeczk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'świeczki',
+      fullSentence: 'Na urodzinowym torcie nie ma jeszcze jednej świeczki!',
+    },
+    biernik: {
+      prefix: 'Do lampionu ostrożnie wkładamy ',
+      stem: 'świeczk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'świeczkę',
+      fullSentence: 'Do lampionu ostrożnie wkładamy świeczkę.',
+    },
+  },
+  SWIECZKA: {
+    mianownik: {
+      prefix: 'Na świątecznym stole jasno płonie ',
+      stem: 'świeczk',
+      missing: 'a',
+      suffix: '.',
+      fullWord: 'świeczka',
+      fullSentence: 'Na świątecznym stole jasno płonie świeczka.',
+    },
+    dopelniacz: {
+      prefix: 'Na urodzinowym torcie nie ma jeszcze jednej ',
+      stem: 'świeczk',
+      missing: 'i',
+      suffix: '!',
+      fullWord: 'świeczki',
+      fullSentence: 'Na urodzinowym torcie nie ma jeszcze jednej świeczki!',
+    },
+    biernik: {
+      prefix: 'Do lampionu ostrożnie wkładamy ',
+      stem: 'świeczk',
+      missing: 'ę',
+      suffix: '.',
+      fullWord: 'świeczkę',
+      fullSentence: 'Do lampionu ostrożnie wkładamy świeczkę.',
+    },
+  },
+  GDAŃSK: {
+    mianownik: {
+      prefix: 'Nad Morzem Bałtyckim leży portowy ',
+      stem: 'Gdań',
+      missing: 'sk',
+      suffix: '.',
+      fullWord: 'Gdańsk',
+      fullSentence: 'Nad Morzem Bałtyckim leży portowy Gdańsk.',
+    },
+    dopelniacz: {
+      prefix: 'Na mapie polskiego wybrzeża nie mogłoby zabraknąć ',
+      stem: 'Gdań',
+      missing: 'ska',
+      suffix: '!',
+      fullWord: 'Gdańska',
+      fullSentence: 'Na mapie polskiego wybrzeża nie mogłoby zabraknąć Gdańska!',
+    },
+    biernik: {
+      prefix: 'W czasie letnich wakacji odwiedzamy ',
+      stem: 'Gdań',
+      missing: 'sk',
+      suffix: '.',
+      fullWord: 'Gdańsk',
+      fullSentence: 'W czasie letnich wakacji odwiedzamy Gdańsk.',
+    },
+  },
+  GDANSK: {
+    mianownik: {
+      prefix: 'Nad Morzem Bałtyckim leży portowy ',
+      stem: 'Gdań',
+      missing: 'sk',
+      suffix: '.',
+      fullWord: 'Gdańsk',
+      fullSentence: 'Nad Morzem Bałtyckim leży portowy Gdańsk.',
+    },
+    dopelniacz: {
+      prefix: 'Na mapie polskiego wybrzeża nie mogłoby zabraknąć ',
+      stem: 'Gdań',
+      missing: 'ska',
+      suffix: '!',
+      fullWord: 'Gdańska',
+      fullSentence: 'Na mapie polskiego wybrzeża nie mogłoby zabraknąć Gdańska!',
+    },
+    biernik: {
+      prefix: 'W czasie letnich wakacji odwiedzamy ',
+      stem: 'Gdań',
+      missing: 'sk',
+      suffix: '.',
+      fullWord: 'Gdańsk',
+      fullSentence: 'W czasie letnich wakacji odwiedzamy Gdańsk.',
+    },
+  },
 };
 
 const COMMON_DISTRACTOR_LETTERS = ['A', 'E', 'I', 'O', 'U', 'Y', 'Ę', 'Ą', 'K', 'T', 'L', 'M', 'N', 'S', 'P', 'R', 'D'];
@@ -2429,8 +4266,17 @@ function createLetterChoices(missingLetters: string): string[] {
   return shuffle([...neededLetters, ...distractors]);
 }
 
+function hashWordIndex(word: string, poolLength: number): number {
+  let hash = 0;
+  for (let i = 0; i < word.length; i++) {
+    hash = (hash * 31 + word.charCodeAt(i)) >>> 0;
+  }
+  return hash % poolLength;
+}
+
 /**
- * Algorithmic generator for any custom word not in the curated dictionary
+ * Algorithmic generator for any custom word not in the curated dictionary.
+ * Uses varied, vivid, grammatically natural sentence templates instead of mechanical "mojego ...".
  */
 function generateFallbackChallenges(rawWord: string): {
   mianownik: RawCaseChallenge;
@@ -2442,20 +4288,26 @@ function generateFallbackChallenges(rawWord: string): {
   const entry: RawDeclensionEntry = KNOWN_DECLENSIONS[upper] || generateAlgorithmicDeclension(rawWord);
   const isPerson = isPersonOrProfession(clean);
 
-  // Compute common stem
-  let stem = clean;
-  if (clean.endsWith('iec')) {
-    stem = clean.slice(0, -3); // e.g. "naukow" for "naukowiec"
-  } else if (stem.length > 3) {
-    if (stem.endsWith('ia') || stem.endsWith('ja')) {
-      stem = stem.slice(0, -2);
-    } else if (stem.endsWith('a') || stem.endsWith('o') || stem.endsWith('e')) {
-      stem = stem.slice(0, -1);
+  // Compute common stem (preserving proper-noun uppercase if entry.m starts uppercase)
+  const displayBase = entry.m;
+  let stem = displayBase;
+  const lowerBase = displayBase.toLowerCase();
+  if (lowerBase.endsWith('iec') && lowerBase.length > 4) {
+    stem = displayBase.slice(0, -3);
+  } else if (lowerBase.endsWith('eł') && lowerBase.length > 4) {
+    stem = displayBase.slice(0, -2);
+  } else if (lowerBase.length > 3) {
+    if (lowerBase.endsWith('ia') || lowerBase.endsWith('ja')) {
+      stem = displayBase.slice(0, -2);
+    } else if (lowerBase.endsWith('a') || lowerBase.endsWith('o') || lowerBase.endsWith('e')) {
+      stem = displayBase.slice(0, -1);
+    } else if (/[ńćśź]$/.test(lowerBase)) {
+      stem = displayBase.slice(0, -1);
     } else {
-      stem = stem.slice(0, -2);
+      stem = displayBase.slice(0, -2);
     }
-  } else if (stem.length > 2) {
-    stem = stem.slice(0, -1);
+  } else if (lowerBase.length > 2) {
+    stem = displayBase.slice(0, -1);
   }
 
   const buildChallenge = (
@@ -2464,18 +4316,19 @@ function generateFallbackChallenges(rawWord: string): {
     suffix: string,
     defaultFallbackChar: string
   ): RawCaseChallenge => {
-    const lower = form.toLowerCase();
-    let caseStem = stem;
+    const lowerForm = form.toLowerCase();
+    const lowerStem = stem.toLowerCase();
+    let caseStem = '';
     let missing = '';
 
-    // If form starts with common stem and leaves at least 1 missing letter
-    if (lower.startsWith(caseStem) && lower.length > caseStem.length) {
-      missing = lower.slice(caseStem.length);
+    // Match case-insensitively so proper-noun initial capital in `form` is preserved on `caseStem`
+    if (lowerForm.startsWith(lowerStem) && form.length > stem.length) {
+      caseStem = form.slice(0, stem.length);
+      missing = form.slice(stem.length);
     } else {
-      // Split safely into stem + ending so fullWord = caseStem + missing ALWAYS
-      const splitIdx = Math.max(1, lower.length - (lower.length > 4 ? 2 : 1));
-      caseStem = lower.slice(0, splitIdx);
-      missing = lower.slice(splitIdx) || defaultFallbackChar;
+      const splitIdx = Math.max(1, form.length - (form.length > 4 ? 2 : 1));
+      caseStem = form.slice(0, splitIdx);
+      missing = form.slice(splitIdx) || defaultFallbackChar;
     }
 
     return {
@@ -2488,21 +4341,119 @@ function generateFallbackChallenges(rawWord: string): {
     };
   };
 
-  const prefixes = getSentencePrefixes(entry.gender, rawWord);
-  const mianPrefix = isPerson
-    ? 'Gdzie jest '
-    : `Gdzie jest ${prefixes.mianownikPrefix.toLowerCase().replace('tu jest ', '').replace('gdzie jest ', '')} `;
-  const dopPrefix = isPerson
-    ? 'Nie ma '
-    : `${prefixes.dopelniaczPrefix} `;
-  const bierPrefix = isPerson
-    ? 'Widzę '
-    : `${prefixes.biernikPrefix} `;
+  // Creative, context-safe template pools per gender & animacy (no gender-clashing pronouns)
+  const idx = hashWordIndex(upper, 4);
+
+  let mianTemplates: { prefix: string; suffix: string }[];
+  let dopTemplates: { prefix: string; suffix: string }[];
+  let bierTemplates: { prefix: string; suffix: string }[];
+
+  if (isPerson) {
+    mianTemplates = [
+      { prefix: 'W naszej dzisiejszej opowieści pojawia się ', suffix: '.' },
+      { prefix: 'Na kolorowej ilustracji w książce stoi ', suffix: '.' },
+      { prefix: 'Do naszej klasy z niespodzianką przyszedł ', suffix: '!' },
+      { prefix: 'W sobotniej czytance ważną postacią jest ', suffix: '.' },
+    ];
+    dopTemplates = [
+      { prefix: 'Dzisiaj w tej scenie jeszcze nie ma ', suffix: '!' },
+      { prefix: 'Rozglądamy się uważnie, ale nigdzie nie widać ', suffix: '!' },
+      { prefix: 'Na początku tej bajki brakuje jeszcze ', suffix: '!' },
+      { prefix: 'Przez chwilę na obrazku nie było ', suffix: '!' },
+    ];
+    bierTemplates = [
+      { prefix: 'Na wielkim obrazku z uśmiechem witam ', suffix: '.' },
+      { prefix: 'W ciekawej historyjce od razu rozpoznaję ', suffix: '.' },
+      { prefix: 'W zimowym lub szkolnym opowiadaniu spotykamy ', suffix: '.' },
+      { prefix: 'W szkolnym przedstawieniu podziwiamy ', suffix: '.' },
+    ];
+  } else if (entry.gender === 'masc_anim') {
+    mianTemplates = [
+      { prefix: 'Na leśnej polanie lub w bajce pojawia się ', suffix: '.' },
+      { prefix: 'Na pięknej ilustracji w książce siedzi ', suffix: '.' },
+      { prefix: 'W naszym dzisiejszym opowiadaniu występuje ', suffix: '.' },
+      { prefix: 'Spójrz uważnie na ten rysunek — oto ', suffix: '!' },
+    ];
+    dopTemplates = [
+      { prefix: 'Na pustym podwórku dzisiaj nie ma ', suffix: '!' },
+      { prefix: 'W tej części bajki nigdzie nie widać ', suffix: '!' },
+      { prefix: 'Na sąsiednim obrazku tym razem brakuje ', suffix: '!' },
+      { prefix: 'Gdy słońce zaszło, na polanie nie było już ', suffix: '!' },
+    ];
+    bierTemplates = [
+      { prefix: 'Z dużym zainteresowaniem obserwuję ', suffix: '.' },
+      { prefix: 'W kolorowej książeczce o przyrodzie widzę ', suffix: '.' },
+      { prefix: 'Na leśnym obrazku z uśmiechem oglądam ', suffix: '.' },
+      { prefix: 'Podczas wycieczki z ciekawością spotykamy ', suffix: '.' },
+    ];
+  } else if (entry.gender === 'fem') {
+    mianTemplates = [
+      { prefix: 'Na pięknej ilustracji w książce widnieje ', suffix: '.' },
+      { prefix: 'W sobotniej czytance ważną rolę odgrywa ', suffix: '.' },
+      { prefix: 'Na tym kolorowym obrazku znajduje się ', suffix: '.' },
+      { prefix: 'Przed nami na rysunku pojawia się ', suffix: '.' },
+    ];
+    dopTemplates = [
+      { prefix: 'Na sąsiednim rysunku tym razem nie ma ', suffix: '!' },
+      { prefix: 'Na pustej kartce papieru jeszcze brakuje ', suffix: '!' },
+      { prefix: 'W tej części opowiadania nigdzie nie widać ', suffix: '!' },
+      { prefix: 'Gdy patrzymy na drugie zdjęcie, nie ma tam ', suffix: '!' },
+    ];
+    bierTemplates = [
+      { prefix: 'Kredkami w zeszycie starannie rysuję ', suffix: '.' },
+      { prefix: 'Na barwnym obrazku od razu zauważam ', suffix: '.' },
+      { prefix: 'Podczas zajęć z polskiego opisujemy ', suffix: '.' },
+      { prefix: 'W nowej książce z obrazkami oglądam ', suffix: '.' },
+    ];
+  } else if (entry.gender === 'neut') {
+    mianTemplates = [
+      { prefix: 'Na środku kolorowego obrazka widnieje ', suffix: '.' },
+      { prefix: 'W dzisiejszej czytance na lekcji pojawia się ', suffix: '.' },
+      { prefix: 'Na pięknej fotografii w podręczniku jest ', suffix: '.' },
+      { prefix: 'Na pierwszym planie rysunku znajduje się ', suffix: '.' },
+    ];
+    dopTemplates = [
+      { prefix: 'Na tym drugim rysunku wcale nie ma ', suffix: '!' },
+      { prefix: 'W tej części naszej historyjki brakuje ', suffix: '!' },
+      { prefix: 'Na pustej kartce obok jeszcze nie widać ', suffix: '!' },
+      { prefix: 'Gdy zasłonimy obrazek, nie ma na nim ', suffix: '!' },
+    ];
+    bierTemplates = [
+      { prefix: 'Na ładnej ilustracji z ciekawością oglądam ', suffix: '.' },
+      { prefix: 'W szkolnym zeszycie kolorowo rysuję ', suffix: '.' },
+      { prefix: 'Na początku opowiadania uczniowie opisują ', suffix: '.' },
+      { prefix: 'Na kolorowym zdjęciu od razu dostrzegam ', suffix: '.' },
+    ];
+  } else {
+    // masc_inanim
+    mianTemplates = [
+      { prefix: 'Na kolorowej ilustracji w książce widnieje ', suffix: '.' },
+      { prefix: 'W dzisiejszej czytance szkolnej pojawia się ', suffix: '.' },
+      { prefix: 'Na tym dużym zdjęciu znajduje się ', suffix: '.' },
+      { prefix: 'W naszej sobotniej zagadce ukrył się ', suffix: '.' },
+    ];
+    dopTemplates = [
+      { prefix: 'Na tej drugiej stronie wcale nie ma ', suffix: '!' },
+      { prefix: 'Na pustej kartce papieru jeszcze brakuje ', suffix: '!' },
+      { prefix: 'Rozglądam się po obrazku, ale nie widać ', suffix: '!' },
+      { prefix: 'W tej krótkiej historyjce dzisiaj nie ma ', suffix: '!' },
+    ];
+    bierTemplates = [
+      { prefix: 'Na kolorowym zdjęciu od razu widzę ', suffix: '.' },
+      { prefix: 'W pracy plastycznej starannie maluję ', suffix: '.' },
+      { prefix: 'W książeczce z obrazkami oglądam dzisiaj ', suffix: '.' },
+      { prefix: 'Podczas opowiadania historii uczniowie opisują ', suffix: '.' },
+    ];
+  }
+
+  const mian = mianTemplates[idx];
+  const dop = dopTemplates[(idx + 1) % dopTemplates.length];
+  const bier = bierTemplates[(idx + 2) % bierTemplates.length];
 
   return {
-    mianownik: buildChallenge(entry.m, mianPrefix, '?', 'a'),
-    dopelniacz: buildChallenge(entry.d, dopPrefix, '!', 'i'),
-    biernik: buildChallenge(entry.b, bierPrefix, '.', 'ę'),
+    mianownik: buildChallenge(entry.m, mian.prefix, mian.suffix, 'a'),
+    dopelniacz: buildChallenge(entry.d, dop.prefix, dop.suffix, 'i'),
+    biernik: buildChallenge(entry.b, bier.prefix, bier.suffix, 'ę'),
   };
 }
 

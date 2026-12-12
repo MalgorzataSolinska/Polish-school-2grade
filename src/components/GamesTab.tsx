@@ -634,6 +634,7 @@ export const GamesTab: React.FC<GamesTabProps> = ({
 
                 {activeTask.type === 'cases' && (
                   <DeclensionGame
+                    key={`${activeTask.id}-${(activeTask.spelling || []).map((w) => w.word).join(',')}`}
                     items={activeTask.spelling || []}
                     onComplete={() => {}}
                     onNextGame={handleNextGameInWeek}
